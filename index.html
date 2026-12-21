@@ -251,6 +251,7 @@ body.ios27 .mode-btn.active { background: linear-gradient(135deg, #0A84FF, #5E5C
 
 <script>
 const tg = window.Telegram.WebApp; tg.ready(); tg.expand();
+const sessionStart = Date.now();
 const tgUser = tg.initDataUnsafe?.user;
 const BOT_USERNAME = "Generatorcccbot";
 const RARITY_COLORS = { milspec:["#1e3a8a","#3b82f6"], restricted:["#4c1d95","#a855f7"], classified:["#831843","#ec4899"], covert:["#7f1d1d","#ff3b30"], gold:["#78350f","#ffd60a"] };
@@ -478,7 +479,6 @@ function playCoin(){
   save(); render(); tg.sendData(JSON.stringify({action:"bet",amount:100}));
 }
 
-const sessionStart = Date.now();
 setInterval(()=>{ const el=document.getElementById('statTime'); if(el) el.innerText="Время в приложении: "+Math.floor((Date.now()-sessionStart)/60000)+" мин"; }, 10000);
 
 applyTheme(state.theme);
