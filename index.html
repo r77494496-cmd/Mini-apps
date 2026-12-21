@@ -7,74 +7,47 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root { --bg:#0e0e11; --card:#17181c; --card2:#1f2127; --text:#eaeaea; --muted:#8e8e93; --accent:#ff7a00; --green:#32d74b; --red:#ff3b30; --gold:#ffd60a; }
-body.light { --bg:#f2f2f7; --card:#ffffff; --card2:#e5e5ea; --text:#111; --muted:#666; --accent:#ff9500; }
-body.neon { --bg:#060611; --card:#0e1030; --card2:#1a1d4a; --text:#e0e0ff; --muted:#7f7fff; --accent:#00ffea; --gold:#ff00ff; }
-body.ios27 { --bg:#000; --card:rgba(28,28,30,0.75); --card2:rgba(44,44,46,0.65); --text:#fff; --muted:#98989d; --accent:#0A84FF; --green:#30D158; --red:#FF453A; --gold:#FFD60A; }
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",sans-serif; margin:0; padding:12px; min-height:100vh; transition:background .35s, color .35s; }
-body.ios27 { background:radial-gradient(circle at 20% 0%, #1c1c3a 0%, #000 55%); background-attachment:fixed; }
-h1 { font-size:17px; text-align:center; margin:4px 0 10px; letter-spacing:1px; }
+body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; margin:0; padding:12px; min-height:100vh; }
+h1 { font-size:17px; text-align:center; margin:4px 0 10px; }
 .tabs { display:flex; gap:6px; margin-bottom:10px; overflow-x:auto; }
-.tab { flex:1; min-width:68px; padding:10px; text-align:center; border-radius:12px; background:var(--card2); font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; transition:all .25s; }
-body.ios27 .tab { border-radius:16px; backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+.tab { flex:1; min-width:68px; padding:10px; text-align:center; border-radius:12px; background:var(--card2); font-size:12px; font-weight:700; cursor:pointer; }
 .tab.active { background:linear-gradient(90deg,var(--accent),#ff3b30); color:#fff; }
-body.ios27 .tab.active { background:linear-gradient(135deg,#0A84FF,#5E5CE6); box-shadow:0 6px 20px rgba(10,132,255,.45); }
-.card { background:var(--card); border-radius:14px; padding:12px; margin-bottom:10px; transition:background .35s, border-radius .35s, box-shadow .35s; }
-body.ios27 .card { border-radius:22px; backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border:1px solid rgba(255,255,255,0.08); box-shadow:0 10px 30px rgba(0,0,0,.55); }
+.card { background:var(--card); border-radius:14px; padding:12px; margin-bottom:10px; }
 .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
 .balance { font-size:24px; font-weight:800; color:var(--gold); }
-body.ios27 .balance { color:#FFD60A; text-shadow:0 0 12px rgba(255,214,10,.35); }
-.items { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; }
-.item { min-width:110px; background:var(--card2); border-radius:12px; padding:6px; text-align:center; cursor:pointer; border:2px solid transparent; transition:transform .12s, border-color .2s; }
-body.ios27 .item { border-radius:18px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.10); box-shadow:0 8px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter:blur(18px); }
-.item.selected { border-color:var(--accent); transform:translateY(-2px); }
-body.ios27 .item.selected { border-color:#0A84FF; box-shadow:0 0 0 2px #0A84FF, 0 10px 28px rgba(10,132,255,.45); }
-.item img { width:100%; height:64px; object-fit:contain; display:block; border-radius:8px; background:#00000022; }
-body.ios27 .item img { background:rgba(255,255,255,0.06); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,0.12); box-shadow:0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25); padding:6px; border-radius:14px; filter:drop-shadow(0 0 6px rgba(10,132,255,.25)); }
-body.ios27 .item.selected img { box-shadow:0 0 0 2px #0A84FF, 0 8px 22px rgba(10,132,255,.5), inset 0 1px 0 rgba(255,255,255,.3); filter:drop-shadow(0 0 10px rgba(10,132,255,.6)); }
-.item .fallback { width:100%; height:64px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:26px; }
-.item .name { font-size:10px; font-weight:700; margin-top:4px; line-height:1.2; min-height:24px; }
-.item .price { font-size:11px; color:var(--gold); margin-top:2px; }
-.chance { text-align:center; font-size:13px; color:var(--muted); margin:6px 0; }
-.chance b { color:var(--green); }
-.btn { width:100%; padding:13px; border:none; border-radius:12px; font-size:15px; font-weight:800; color:#fff; background:linear-gradient(90deg,var(--accent),#ff3b30); margin-top:8px; cursor:pointer; transition:transform .12s, box-shadow .25s; }
-body.ios27 .btn { border-radius:16px; background:linear-gradient(135deg,#0A84FF,#5E5CE6); box-shadow:0 8px 24px rgba(10,132,255,.4); backdrop-filter:blur(10px); }
-.btn:active { transform:scale(.98); }
-.btn:disabled { opacity:.45; }
+.btn { width:100%; padding:13px; border:none; border-radius:12px; font-size:15px; font-weight:800; color:#fff; background:linear-gradient(90deg,var(--accent),#ff3b30); margin-top:8px; cursor:pointer; }
 .btn.secondary { background:var(--card2); color:var(--text); font-weight:600; font-size:13px; }
-body.ios27 .btn.secondary { background:rgba(255,255,255,0.08); box-shadow:none; }
-.result { text-align:center; font-size:18px; font-weight:800; min-height:26px; margin:4px 0; }
-.result.win { color:var(--green); } .result.lose { color:var(--red); }
 .small { font-size:12px; color:var(--muted); }
+.req-item { background:var(--card2); border-radius:12px; padding:10px; margin-bottom:8px; }
+.req-item .row { display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px; }
+.req-actions { display:flex; gap:6px; }
+.req-actions button { flex:1; padding:8px; border:none; border-radius:8px; font-weight:700; cursor:pointer; font-size:12px; color:#fff; }
+.req-actions .approve { background:var(--green); color:#000; }
+.req-actions .reject { background:var(--red); }
+input[type="number"], input[type="text"], select, textarea { width:100%; padding:10px; border-radius:10px; border:1px solid #333; background:var(--card2); color:var(--text); font-size:14px; margin-bottom:6px; }
+.items { display:flex; gap:8px; overflow-x:auto; }
+.item { min-width:110px; background:var(--card2); border-radius:12px; padding:6px; text-align:center; cursor:pointer; border:2px solid transparent; }
+.item.selected { border-color:var(--accent); }
+.item img { width:100%; height:64px; object-fit:contain; }
+.item .name { font-size:10px; font-weight:700; }
+.item .price { font-size:11px; color:var(--gold); }
+.chance { text-align:center; font-size:13px; color:var(--muted); margin:6px 0; }
+.result { text-align:center; font-size:18px; font-weight:800; min-height:26px; }
+.result.win { color:var(--green); } .result.lose { color:var(--red); }
 .case-open { background:var(--card2); border-radius:12px; padding:12px; text-align:center; margin-top:6px; }
-body.ios27 .case-open { border-radius:18px; }
 .case-prize { font-size:18px; font-weight:800; min-height:24px; }
 .sell-btn { width:100%; margin-top:6px; padding:6px; border:none; border-radius:8px; background:var(--card2); color:var(--text); font-size:11px; font-weight:700; cursor:pointer; }
 .reel-wrap { overflow:hidden; border-radius:12px; background:var(--card2); height:76px; position:relative; margin-top:6px; }
-body.ios27 .reel-wrap { border-radius:18px; }
-.reel { display:flex; height:76px; will-change:transform; }
-.reel .cell { min-width:88px; height:76px; display:flex; align-items:center; justify-content:center; flex-direction:column; }
+.reel { display:flex; height:76px; }
+.reel .cell { min-width:88px; display:flex; align-items:center; justify-content:center; }
 .reel .cell img { width:64px; height:48px; object-fit:contain; }
-body.ios27 .reel .cell img { background:rgba(255,255,255,0.06); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:4px; box-shadow:0 4px 12px rgba(0,0,0,.5); }
 .reel-marker { position:absolute; left:50%; top:0; bottom:0; width:2px; background:var(--accent); }
-input[type="number"], input[type="text"], select, textarea { width:100%; padding:10px; border-radius:10px; border:1px solid #333; background:var(--card2); color:var(--text); font-size:14px; margin-bottom:6px; }
-body.ios27 input, body.ios27 select, body.ios27 textarea { border-radius:14px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.06); backdrop-filter:blur(16px); }
 .price-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #222; font-size:14px; }
 .price-item button { padding:8px 12px; border:none; border-radius:8px; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; }
-body.ios27 .price-item button { border-radius:12px; background:#0A84FF; }
-.profile-header { display:flex; align-items:center; gap:12px; }
-.avatar { width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; background:linear-gradient(135deg,#0A84FF,#5E5CE6); box-shadow:0 6px 18px rgba(10,132,255,.4); }
-.avatar-colors { display:flex; gap:8px; margin-top:8px; }
-.avatar-color { width:28px; height:28px; border-radius:50%; cursor:pointer; border:2px solid transparent; }
-.avatar-color.active { border-color:#fff; }
-.gen-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
-.gen-item { background:var(--card2); border-radius:12px; overflow:hidden; }
-.gen-item img { width:100%; height:120px; object-fit:cover; display:block; }
-.gen-item .prompt { font-size:10px; padding:6px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .mode-switch { display:flex; gap:8px; margin-bottom:10px; }
 .mode-btn { flex:1; padding:14px; border-radius:14px; border:none; font-size:14px; font-weight:800; cursor:pointer; background:var(--card2); color:var(--text); }
 .mode-btn.active { background:linear-gradient(90deg,var(--accent),#ff3b30); color:#fff; }
-body.ios27 .mode-btn.active { background:linear-gradient(135deg,#0A84FF,#5E5CE6); }
 .subtabs { display:flex; gap:6px; margin-bottom:10px; }
 .subtab { flex:1; padding:8px; text-align:center; border-radius:10px; background:var(--card2); font-size:12px; font-weight:700; cursor:pointer; }
 .subtab.active { background:var(--accent); color:#fff; }
@@ -82,54 +55,18 @@ body.ios27 .mode-btn.active { background:linear-gradient(135deg,#0A84FF,#5E5CE6)
 </head>
 <body>
 <h1>⚡ CS2 UPGRADER</h1>
-
-<div class="card" id="profileCard">
-  <div class="profile-header">
-    <div class="avatar" id="avatarPreview">👤</div>
-    <div style="flex:1;">
-      <div id="profileName" style="font-weight:800;font-size:16px;">Пользователь</div>
-      <div id="profileBio" class="small">Био не задано</div>
-    </div>
-    <button class="btn secondary" style="width:auto;padding:8px 12px;margin:0;" onclick="switchTab('profile')">✏️</button>
-  </div>
-</div>
-
-<div class="card">
-  <div class="label">Баланс</div>
-  <div class="balance" id="balance">0 ₽</div>
-</div>
+<div class="card"><div class="label">Баланс</div><div class="balance" id="balance">0 ₽</div></div>
 
 <div class="tabs">
   <div class="tab active" id="tabMain" onclick="switchTab('main')">Главная</div>
   <div class="tab" id="tabPrice" onclick="switchTab('price')">Прайс</div>
   <div class="tab" id="tabWallet" onclick="switchTab('wallet')">Кошелёк</div>
-  <div class="tab" id="tabStats" onclick="switchTab('stats')">Статистика</div>
   <div class="tab" id="tabSettings" onclick="switchTab('settings')">Настройки</div>
   <div class="tab" id="tabAdmin" onclick="openAdmin()">Админ</div>
 </div>
 
 <div id="mainSection">
-  <div class="mode-switch">
-    <button class="mode-btn" id="modeGen" onclick="switchTab('gen')">🎨 Генератор</button>
-    <button class="mode-btn" id="modeUpg" onclick="switchTab('upg')">⚡ Апгрейдер</button>
-  </div>
-  <div class="card">
-    <div class="label">Последние генерации</div>
-    <div id="genGallery" class="gen-grid"><div class="small">Пока пусто</div></div>
-  </div>
-</div>
-
-<div id="genSection" style="display:none;">
-  <div class="card">
-    <div class="label">Опиши, что сгенерировать</div>
-    <textarea id="prompt" placeholder="beautiful woman, naked, realistic, 8k..."></textarea>
-    <button class="btn" onclick="sendPrompt()">СГЕНЕРИРОВАТЬ</button>
-    <div class="small" style="margin-top:6px;">Промпт уйдёт в бота, картинка придёт в чат.</div>
-  </div>
-  <div class="card">
-    <div class="label">Мои генерации</div>
-    <div id="genGallery2" class="gen-grid"><div class="small">Пока пусто</div></div>
-  </div>
+  <div class="mode-switch"><button class="mode-btn active" onclick="switchTab('upg')">⚡ Апгрейдер</button></div>
 </div>
 
 <div id="upgSection" style="display:none;">
@@ -153,10 +90,7 @@ body.ios27 .mode-btn.active { background:linear-gradient(135deg,#0A84FF,#5E5CE6)
       <div class="label">Кейсы</div>
       <div class="items" id="caseItems"></div>
       <div class="case-open">
-        <div class="reel-wrap" id="reelWrap" style="display:none;">
-          <div class="reel-marker"></div>
-          <div class="reel" id="reel"></div>
-        </div>
+        <div class="reel-wrap" id="reelWrap" style="display:none;"><div class="reel-marker"></div><div class="reel" id="reel"></div></div>
         <div class="case-prize" id="casePrize">—</div>
         <button class="btn" id="openCaseBtn" disabled>ОТКРЫТЬ КЕЙС</button>
       </div>
@@ -170,38 +104,24 @@ body.ios27 .mode-btn.active { background:linear-gradient(135deg,#0A84FF,#5E5CE6)
 <div id="priceSection" style="display:none;">
   <div class="card">
     <div class="label">Прайс подписок</div>
-    <div class="price-item"><span>1 день — 30 ₽ / 6 ⭐</span><button onclick="buyPlan('t_1', 30)">Купить</button></div>
-    <div class="price-item"><span>7 дней — 70 ₽ / 28 ⭐</span><button onclick="buyPlan('t_7', 70)">Купить</button></div>
-    <div class="price-item"><span>30 дней — 300 ₽ / 160 ⭐</span><button onclick="buyPlan('t_30', 300)">Купить</button></div>
-    <div class="price-item"><span>Навсегда — 450 ₽ / 270 ⭐</span><button onclick="buyPlan('t_0', 450)">Купить</button></div>
+    <div class="price-item"><span>1 день — 30 ₽ / 6 ⭐</span><button onclick="buyPlan('t_1')">Купить</button></div>
+    <div class="price-item"><span>7 дней — 70 ₽ / 28 ⭐</span><button onclick="buyPlan('t_7')">Купить</button></div>
+    <div class="price-item"><span>30 дней — 300 ₽ / 160 ⭐</span><button onclick="buyPlan('t_30')">Купить</button></div>
+    <div class="price-item"><span>Навсегда — 450 ₽ / 270 ⭐</span><button onclick="buyPlan('t_0')">Купить</button></div>
   </div>
 </div>
 
 <div id="walletSection" style="display:none;">
   <div class="card">
     <div class="label">Пополнение</div>
-    <div class="small">Реквизиты (СБП):</div>
-    <div class="balance" style="font-size:20px;">2200702165358842</div>
-    <button class="btn" onclick="contactAdmin()">Написать админу</button>
-    <div class="small" style="margin-top:6px;">Переведи сумму, напиши ID — админ начислит баланс.</div>
+    <div class="small">Реквизиты (СБП): <b>2200702165358842</b></div>
+    <input type="number" id="depAmount" placeholder="Сумма в ₽" min="1" value="100">
+    <button class="btn" onclick="requestDeposit()">Запросить пополнение</button>
   </div>
   <div class="card">
     <div class="label">Вывод</div>
-    <div class="small">Напиши админу для вывода.</div>
-    <button class="btn secondary" onclick="contactAdmin()">Написать админу</button>
-  </div>
-</div>
-
-<div id="statsSection" style="display:none;">
-  <div class="card">
-    <div class="label">Ваша статистика</div>
-    <div class="small" id="statTime">Время в приложении: 0 мин</div>
-    <div class="small" id="statDep">Вложено: 0 ₽</div>
-    <div class="small" id="statBet">Ставок: 0 ₽</div>
-  </div>
-  <div class="card">
-    <div class="label">Общий онлайн</div>
-    <div class="small">Пользователей: <b id="statUsers">—</b></div>
+    <input type="number" id="wdAmount" placeholder="Сумма в ₽" min="1" value="100">
+    <button class="btn secondary" onclick="requestWithdraw()">Запросить вывод</button>
   </div>
 </div>
 
@@ -215,73 +135,45 @@ body.ios27 .mode-btn.active { background:linear-gradient(135deg,#0A84FF,#5E5CE6)
       <option value="neon">Неон</option>
     </select>
   </div>
-  <div class="card">
-    <div class="label">Мини-игры</div>
-    <button class="btn secondary" onclick="playCoin()">🪙 Монетка (ставка 100)</button>
-    <div class="result" id="gameResult"></div>
-  </div>
-</div>
-
-<div id="profileSection" style="display:none;">
-  <div class="card">
-    <div class="label">Профиль</div>
-    <div class="profile-header" style="margin-bottom:10px;">
-      <div class="avatar" id="avatarPreview2">👤</div>
-      <div style="flex:1;">
-        <input type="text" id="editName" placeholder="Имя" maxlength="24">
-        <input type="text" id="editBio" placeholder="Био" maxlength="60">
-      </div>
-    </div>
-    <div class="label">Аватар (эмодзи)</div>
-    <input type="text" id="editAvatar" placeholder="Например: 🐺" maxlength="4">
-    <div class="label">Цвет аватара</div>
-    <div class="avatar-colors" id="avatarColors"></div>
-    <button class="btn" onclick="saveProfile()">Сохранить профиль</button>
-  </div>
 </div>
 
 <div id="adminSection" style="display:none;">
   <div class="card">
-    <div class="label">Админ-панель</div>
+    <div class="label">Заявки</div>
+    <button class="btn secondary" onclick="loadRequests()">Обновить заявки</button>
+    <div id="requestsList"><div class="small">Нажми «Обновить заявки»</div></div>
+  </div>
+  <div class="card">
+    <div class="label">Пополнить баланс</div>
+    <input type="number" id="admTopupId" placeholder="ID пользователя">
+    <input type="number" id="admTopupAmount" placeholder="Сумма (₽)" min="1" value="100">
+    <button class="btn" onclick="topupBalance(1)">Начислить</button>
+    <button class="btn secondary" onclick="topupBalance(-1)">Списать</button>
+    <div id="topupInfo" class="small">—</div>
+  </div>
+  <div class="card">
+    <div class="label">Инфо о пользователе</div>
     <input type="number" id="admTargetId" placeholder="ID пользователя">
-    <button class="btn secondary" onclick="adminAction('user_info')">Инфо о пользователе</button>
-    <input type="number" id="admAmount" placeholder="Сумма / дни">
-    <button class="btn" onclick="adminAction('add_balance')">Начислить</button>
-    <button class="btn secondary" onclick="adminAction('sub_balance')">Списать</button>
-    <button class="btn" onclick="adminAction('give_sub')">Выдать подписку</button>
-    <button class="btn secondary" onclick="adminAction('take_sub')">Забрать подписку</button>
-    <button class="btn secondary" onclick="adminAction('users_list')">Список юзеров</button>
-    <button class="btn secondary" onclick="adminAction('requests_list')">Заявки</button>
-    <div class="small" style="margin-top:6px;">Результат придёт в чат с ботом.</div>
+    <button class="btn secondary" onclick="loadUser()">Инфо</button>
+    <div id="adminInfo" class="small">—</div>
   </div>
 </div>
 
 <script>
 const tg = window.Telegram.WebApp; tg.ready(); tg.expand();
-const sessionStart = Date.now();
 const tgUser = tg.initDataUnsafe?.user;
 const ADMIN_ID = 7585515837;
 const ADMIN_PASSWORD = "033035";
-const BOT_USERNAME = "Generatorcccbot";
-let isAdmin = false;
+const API_URL = "https://xxx.trycloudflare.com"; // замени на свой URL
 
-function checkAdmin() {
-  try {
-    const u = tg.initDataUnsafe?.user;
-    if (u && Number(u.id) === ADMIN_ID) isAdmin = true;
-  } catch (e) { isAdmin = false; }
-}
-checkAdmin();
+let isAdmin = false;
+try { if (tgUser && Number(tgUser.id) === ADMIN_ID) isAdmin = true; } catch(e){}
 
 function openAdmin() {
   if (isAdmin) { switchTab('admin'); return; }
-  const pwd = prompt("Введите пароль админа:");
-  if (pwd === ADMIN_PASSWORD) {
-    isAdmin = true;
-    switchTab('admin');
-  } else {
-    alert("Неверный пароль");
-  }
+  const pwd = prompt("Пароль админа:");
+  if (pwd === ADMIN_PASSWORD) { isAdmin = true; switchTab('admin'); }
+  else alert("Неверный пароль");
 }
 
 const RARITY_COLORS = { milspec:["#1e3a8a","#3b82f6"], restricted:["#4c1d95","#a855f7"], classified:["#831843","#ec4899"], covert:["#7f1d1d","#ff3b30"], gold:["#78350f","#ffd60a"] };
@@ -314,82 +206,34 @@ const CASES = [
   { id:104, name:"Case Operation", price:5000, rarity:"covert", img:"img/m4a1.svg" }
 ];
 
-let state = JSON.parse(localStorage.getItem("upgrader_state_v8") || "null");
-if (!state) state = { balance:0, inventory:[10,9], my:null, target:null, currentCase:null, history:[], theme:"dark", profile:{name:tgUser?.username || "User", bio:"", avatar:"👤", color:"#0A84FF"}, gens:[], totalBet:0, totalDeposit:0, totalUsers:null };
-if (!state.theme) state.theme = "dark";
-if (!state.profile) state.profile = {name:tgUser?.username || "User", bio:"", avatar:"👤", color:"#0A84FF"};
-if (!state.gens) state.gens = [];
-if (state.totalBet === undefined) state.totalBet = 0;
-if (state.totalDeposit === undefined) state.totalDeposit = 0;
-
-function save(){ localStorage.setItem("upgrader_state_v8", JSON.stringify(state)); }
+let state = JSON.parse(localStorage.getItem("upgrader_state_v10") || "null");
+if (!state) state = { balance:0, inventory:[10,9], my:null, target:null, currentCase:null, theme:"dark" };
+function save(){ localStorage.setItem("upgrader_state_v10", JSON.stringify(state)); }
 function fmt(n){ return n.toLocaleString("ru-RU")+" ₽"; }
 function applyTheme(t){ document.body.classList.remove("light","neon","ios27"); if(t==="light") document.body.classList.add("light"); if(t==="neon") document.body.classList.add("neon"); if(t==="ios27") document.body.classList.add("ios27"); state.theme=t; save(); }
 
 function switchTab(name){
-  if (name === 'admin' && !isAdmin) { name = 'main'; }
-  const tabs = ["Main","Price","Wallet","Stats","Settings","Admin"];
+  if (name==='admin' && !isAdmin) name='main';
+  const tabs=["Main","Price","Wallet","Settings","Admin"];
   tabs.forEach(x=>document.getElementById('tab'+x).classList.remove('active'));
-  const map = {main:"Main",price:"Price",wallet:"Wallet",stats:"Stats",settings:"Settings",admin:"Admin"};
+  const map={main:"Main",price:"Price",wallet:"Wallet",settings:"Settings",admin:"Admin"};
   if(map[name]) document.getElementById('tab'+map[name]).classList.add('active');
-  const sections = ["main","gen","upg","price","wallet","stats","settings","profile","admin"];
-  sections.forEach(s=>document.getElementById(""+s+"Section").style.display=(s===name?'block':'none'));
-  if(name==="main"){ document.getElementById('modeGen').classList.remove('active'); document.getElementById('modeUpg').classList.remove('active'); }
-  if(name==="gen"){ document.getElementById('modeGen').classList.add('active'); document.getElementById('modeUpg').classList.remove('active'); renderGens(); }
-  if(name==="upg"){ document.getElementById('modeUpg').classList.add('active'); document.getElementById('modeGen').classList.remove('active'); switchSub('upg'); }
-  if(name==="profile"){ renderProfile(); }
-  if(name==="stats"){ renderStats(); }
+  const sections=["main","upg","price","wallet","settings","admin"];
+  sections.forEach(s=>document.getElementById(s+"Section").style.display=(s===name?'block':'none'));
+  if(name==="upg") switchSub('upg');
 }
 function switchSub(name){
   ['Upg','Cases','Inv'].forEach(x=>document.getElementById('sub'+x).classList.remove('active'));
-  document.getElementById('sub' + (name==='upg'?'Upg':name==='cases'?'Cases':'Inv')).classList.add('active');
+  document.getElementById('sub'+(name==='upg'?'Upg':name==='cases'?'Cases':'Inv')).classList.add('active');
   document.getElementById('subUpgSection').style.display=name==='upg'?'block':'none';
   document.getElementById('subCasesSection').style.display=name==='cases'?'block':'none';
   document.getElementById('subInvSection').style.display=name==='inv'?'block':'none';
 }
 
-function renderProfile(){
-  const p=state.profile;
-  document.getElementById('avatarPreview').innerText=p.avatar;
-  document.getElementById('avatarPreview').style.background=p.color;
-  document.getElementById('avatarPreview2').innerText=p.avatar;
-  document.getElementById('avatarPreview2').style.background=p.color;
-  document.getElementById('profileName').innerText=p.name;
-  document.getElementById('profileBio').innerText=p.bio||"Био не задано";
-  document.getElementById('editName').value=p.name;
-  document.getElementById('editBio').value=p.bio;
-  document.getElementById('editAvatar').value=p.avatar;
-  const colors=["#0A84FF","#5E5CE6","#30D158","#FF9F0A","#FF375F","#BF5AF2"];
-  const cont=document.getElementById('avatarColors'); cont.innerHTML="";
-  colors.forEach(c=>{ const d=document.createElement("div"); d.className="avatar-color"+(p.color===c?" active":""); d.style.background=c; d.onclick=()=>{state.profile.color=c;save();renderProfile();}; cont.appendChild(d); });
-}
-function saveProfile(){
-  state.profile.name=document.getElementById('editName').value.trim()||"User";
-  state.profile.bio=document.getElementById('editBio').value.trim();
-  state.profile.avatar=document.getElementById('editAvatar').value.trim()||"👤";
-  save(); renderProfile(); switchTab('main');
-  tg.sendData(JSON.stringify({action:"update_profile", profile:state.profile}));
-}
-
-function renderGens(){
-  const html=state.gens.length?state.gens.slice(-6).reverse().map(g=>`<div class="gen-item"><img src="https://image.pollinations.ai/prompt/${encodeURIComponent(g.prompt)}?width=400&height=400&nologo=true&model=flux" onerror="this.style.display='none'"><div class="prompt">${g.prompt}</div></div>`).join(""):'<div class="small">Пока пусто</div>';
-  document.getElementById('genGallery').innerHTML=html;
-  document.getElementById('genGallery2').innerHTML=html;
-}
-
-function renderStats(){
-  document.getElementById('statTime').innerText="Время в приложении: "+Math.floor((Date.now()-sessionStart)/60000)+" мин";
-  document.getElementById('statDep').innerText="Вложено: "+fmt(state.totalDeposit||0);
-  document.getElementById('statBet').innerText="Ставок: "+fmt(state.totalBet||0);
-  document.getElementById('statUsers').innerText=state.totalUsers||"—";
-}
-
 function itemHTML(item,selected){
   const [c1,c2]=RARITY_COLORS[item.rarity]||RARITY_COLORS.milspec;
-  const bg=`background:linear-gradient(135deg,${c1},${c2})`;
-  return `<div class="item ${selected?'selected':''}">${item.img?`<img src="${item.img}" loading="lazy" onerror="this.outerHTML='<div class=\\'fallback\\' style=\\'${bg}\\'>🔫</div>'">`:`<div class="fallback" style="${bg}">🔫</div>`}<div class="name">${item.name}</div><div class="price">${fmt(item.price)}</div></div>`;
+  return `<div class="item ${selected?'selected':''}"><img src="${item.img}" loading="lazy" onerror="this.style.display='none'"><div class="name">${item.name}</div><div class="price">${fmt(item.price)}</div></div>`;
 }
-
 function render(){
   document.getElementById("balance").innerText=fmt(state.balance);
   const myEl=document.getElementById("myItems"); myEl.innerHTML="";
@@ -402,42 +246,36 @@ function render(){
   if(myItem&&targetItem){ const chance=Math.min(100,Math.floor((myItem.price/targetItem.price)*100)); document.getElementById("chance").innerText=chance+"%"; document.getElementById("upgradeBtn").disabled=false; }
   else { document.getElementById("chance").innerText="—"; document.getElementById("upgradeBtn").disabled=true; }
   const cEl=document.getElementById("caseItems"); cEl.innerHTML="";
-  CASES.forEach(c=>{ const el=document.createElement("div"); el.className="item"+(state.currentCase===c.id?" selected":""); const [c1,c2]=RARITY_COLORS[c.rarity]; el.innerHTML=`<img src="${c.img}" loading="lazy" style="background:linear-gradient(135deg,${c1},${c2})" onerror="this.style.display='none'"><div class="name">${c.name}</div><div class="price">${fmt(c.price)}</div>`; el.onclick=()=>{state.currentCase=c.id;save();render();}; cEl.appendChild(el); });
+  CASES.forEach(c=>{ const el=document.createElement("div"); el.className="item"+(state.currentCase===c.id?" selected":""); el.innerHTML=`<img src="${c.img}" loading="lazy" onerror="this.style.display='none'"><div class="name">${c.name}</div><div class="price">${fmt(c.price)}</div>`; el.onclick=()=>{state.currentCase=c.id;save();render();}; cEl.appendChild(el); });
   document.getElementById("openCaseBtn").disabled=!state.currentCase||state.balance<500;
   const iEl=document.getElementById("invItems"); iEl.innerHTML="";
   if(!owned.length) iEl.innerHTML='<div class="small">Инвентарь пуст</div>';
   owned.forEach(item=>{ const w=document.createElement("div"); w.innerHTML=itemHTML(item,false); const b=document.createElement("button"); b.className="sell-btn"; b.innerText="Продать +"+fmt(item.price); b.onclick=()=>sellItem(item.id); w.firstChild.appendChild(b); iEl.appendChild(w.firstChild); });
 }
-
 function sellItem(id){
   const item=ITEMS.find(i=>i.id===id);
   if(!item||!state.inventory.includes(id)) return;
-  state.inventory=state.inventory.filter(x=>x!==id);
-  state.balance+=item.price;
+  state.inventory=state.inventory.filter(x=>x!==id); state.balance+=item.price;
   if(state.my===id) state.my=null;
   save(); render();
   tg.sendData(JSON.stringify({action:"update_balance", balance:state.balance}));
 }
-
 document.getElementById("upgradeBtn").onclick=()=>{
   const myItem=ITEMS.find(i=>i.id===state.my), targetItem=ITEMS.find(i=>i.id===state.target);
   if(!myItem||!targetItem) return;
   const chance=Math.min(100,Math.floor((myItem.price/targetItem.price)*100));
   const win=Math.random()*100<chance;
   const resEl=document.getElementById("result");
-  state.totalBet=(state.totalBet||0)+myItem.price;
   if(win){ state.inventory=state.inventory.filter(id=>id!==myItem.id); state.inventory.push(targetItem.id); resEl.innerText="УСПЕХ! + "+targetItem.name; resEl.className="result win"; }
   else { state.inventory=state.inventory.filter(id=>id!==myItem.id); resEl.innerText="ПРОВАЛ! Предмет потерян"; resEl.className="result lose"; }
   state.my=null; state.target=null; save();
   tg.sendData(JSON.stringify({action:"bet", amount:myItem.price}));
-  setTimeout(()=>{resEl.innerText="";resEl.className="result";},2500);
-  render();
+  setTimeout(()=>{resEl.innerText="";resEl.className="result";},2500); render();
 };
-
 document.getElementById("openCaseBtn").onclick=()=>{
   const c=CASES.find(x=>x.id===state.currentCase);
   if(!c||state.balance<500) return;
-  state.balance-=500; state.totalBet=(state.totalBet||0)+500; save(); render();
+  state.balance-=500; save(); render();
   tg.sendData(JSON.stringify({action:"bet", amount:500}));
   const roll=Math.random(); let rarity="milspec";
   if(roll<0.0026) rarity="gold"; else if(roll<0.009) rarity="covert"; else if(roll<0.041) rarity="classified"; else if(roll<0.20) rarity="restricted";
@@ -453,42 +291,47 @@ document.getElementById("openCaseBtn").onclick=()=>{
   setTimeout(()=>{ state.inventory.push(prize.id); document.getElementById("casePrize").innerText="🎉 "+prize.name+" ("+fmt(prize.price)+")"; wrap.style.display="none"; save(); render(); },2100);
 };
 
-function sendPrompt(){
-  const p=document.getElementById("prompt").value.trim();
-  if(!p) return;
-  state.gens.push({prompt:p, ts:Date.now()});
-  if(state.gens.length>30) state.gens.shift();
-  save(); renderGens();
-  tg.sendData("gen:"+p);
-  tg.close();
+function buyPlan(key){ tg.close(); window.open("https://t.me/Generatorcccbot?start=buy_"+key,"_blank"); }
+function requestDeposit(){ const a=parseInt(document.getElementById("depAmount").value); if(!a||a<=0) return; tg.close(); window.open("https://t.me/Generatorcccbot?start=deposit_"+a,"_blank"); }
+function requestWithdraw(){ const a=parseInt(document.getElementById("wdAmount").value); if(!a||a<=0) return; tg.close(); window.open("https://t.me/Generatorcccbot?start=withdraw_"+a,"_blank"); }
+
+async function loadRequests(){
+  const cont=document.getElementById("requestsList"); cont.innerHTML='<div class="small">Загрузка...</div>';
+  try{
+    const r=await fetch(API_URL+"/api/requests?initData="+encodeURIComponent(tg.initData));
+    const data=await r.json();
+    if(!Array.isArray(data)||!data.length){ cont.innerHTML='<div class="small">Нет заявок</div>'; return; }
+    cont.innerHTML=data.map(q=>`<div class="req-item"><div class="row"><span>#${q.id} — ${q.type}</span><b>${q.amount} ₽</b></div><div class="row"><span>ID: ${q.chat_id}</span></div><div class="req-actions"><button class="approve" onclick="decide(${q.id}, 'approve')">✅ Принять</button><button class="reject" onclick="decide(${q.id}, 'reject')">❌ Отклонить</button></div></div>`).join("");
+  }catch(e){ cont.innerHTML='<div class="small">Ошибка: '+e.message+'</div>'; }
+}
+async function decide(id, action){
+  await fetch(API_URL+"/api/request/"+id+"/"+action,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:tg.initData})});
+  loadRequests();
+}
+async function topupBalance(sign=1){
+  const id=parseInt(document.getElementById("admTopupId").value)||0;
+  const amount=parseInt(document.getElementById("admTopupAmount").value)||0;
+  if(!id||!amount) return;
+  const info=document.getElementById("topupInfo"); info.innerText="Отправка...";
+  try{
+    const r=await fetch(API_URL+"/api/user/"+id+"/balance",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:tg.initData, delta:amount*sign})});
+    const d=await r.json();
+    info.innerText = d.ok ? "Баланс: "+d.balance+" ₽" : "Ошибка: "+(d.error||"?");
+  }catch(e){ info.innerText="Ошибка: "+e.message; }
+}
+async function loadUser(){
+  const id=parseInt(document.getElementById("admTargetId").value)||0;
+  if(!id) return;
+  const info=document.getElementById("adminInfo"); info.innerText="Загрузка...";
+  try{
+    const r=await fetch(API_URL+"/api/user/"+id+"?initData="+encodeURIComponent(tg.initData));
+    const d=await r.json();
+    info.innerText = d.error ? "Ошибка: "+d.error : `ID: ${d.chat_id}, баланс: ${d.balance} ₽, подписка: ${d.sub_expire?new Date(d.sub_expire*1000).toLocaleString("ru-RU"):"нет"}`;
+  }catch(e){ info.innerText="Ошибка: "+e.message; }
 }
 
-function buyPlan(key, price){ tg.close(); window.open("https://t.me/"+BOT_USERNAME+"?start=buy_"+key,"_blank"); }
-function contactAdmin(){ tg.close(); window.open("https://t.me/vratlab","_blank"); }
-
-function adminAction(action){
-  if(!isAdmin) return;
-  const target=parseInt(document.getElementById('admTargetId').value)||0;
-  const amount=parseInt(document.getElementById('admAmount').value)||0;
-  tg.sendData(JSON.stringify({action:"admin_"+action, target_id:target, amount:amount}));
-  tg.close();
-}
-
-function playCoin(){
-  if(state.balance<100){ document.getElementById("gameResult").innerText="Нет средств"; return; }
-  state.balance-=100; state.totalBet=(state.totalBet||0)+100;
-  const win=Math.random()<0.5; if(win) state.balance+=200;
-  document.getElementById("gameResult").innerText=win?"🪙 Орел! +100 ₽":"🪙 Решка! -100 ₽";
-  document.getElementById("gameResult").className=win?"result win":"result lose";
-  save(); render(); tg.sendData(JSON.stringify({action:"bet",amount:100}));
-}
-
-setInterval(()=>{ const el=document.getElementById('statTime'); if(el) el.innerText="Время в приложении: "+Math.floor((Date.now()-sessionStart)/60000)+" мин"; }, 10000);
-
-applyTheme(state.theme);
-document.getElementById("themeSelect").value=state.theme;
-renderProfile();
-renderGens();
+applyTheme(state.theme||"dark");
+document.getElementById("themeSelect").value=state.theme||"dark";
 render();
 </script>
 </body>
