@@ -7,53 +7,103 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root {
-  --bg: #0e0e11; --card: #17181c; --card2: #1f2127;
-  --text: #eaeaea; --muted: #8e8e93;
-  --accent: #ff7a00; --green: #32d74b; --red: #ff3b30;
-  --gold: #ffd60a; --purple: #a855f7; --pink: #ec4899; --blue: #3b82f6;
+  --bg:#0e0e11; --card:#17181c; --card2:#1f2127;
+  --text:#eaeaea; --muted:#8e8e93;
+  --accent:#ff7a00; --green:#32d74b; --red:#ff3b30; --gold:#ffd60a;
 }
-body.light { --bg: #f2f2f7; --card: #ffffff; --card2: #e5e5ea; --text: #111; --muted: #666; --accent: #ff9500; }
-body.neon  { --bg: #060611; --card: #0e1030; --card2: #1a1d4a; --text: #e0e0ff; --muted: #7f7fff; --accent: #00ffea; --gold: #ff00ff; }
-body.ios   { --bg: #f2f2f7; --card: #ffffff; --card2: #f2f2f7; --text: #000; --muted: #8e8e93; --accent: #007aff; --green: #34c759; --red: #ff3b30; --gold: #ff9500; }
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 12px; min-height: 100vh; transition: background .3s; }
+body.light { --bg:#f2f2f7; --card:#ffffff; --card2:#e5e5ea; --text:#111; --muted:#666; --accent:#ff9500; }
+body.neon  { --bg:#060611; --card:#0e1030; --card2:#1a1d4a; --text:#e0e0ff; --muted:#7f7fff; --accent:#00ffea; --gold:#ff00ff; }
+body.ios27 {
+  --bg:#000; --card:rgba(28,28,30,0.75); --card2:rgba(44,44,46,0.65);
+  --text:#fff; --muted:#98989d; --accent:#0A84FF; --green:#30D158; --red:#FF453A; --gold:#FFD60A;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+  margin: 0; padding: 12px; min-height: 100vh; transition: background .35s, color .35s;
+}
+body.ios27 { background: radial-gradient(circle at 20% 0%, #1c1c3a 0%, #000 55%); background-attachment: fixed; }
 h1 { font-size: 17px; text-align: center; margin: 4px 0 10px; letter-spacing: 1px; }
 .tabs { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; }
-.tab { flex: 1; min-width: 68px; padding: 10px; text-align: center; border-radius: 10px; background: var(--card2); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.tab { flex: 1; min-width: 68px; padding: 10px; text-align: center; border-radius: 12px; background: var(--card2); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all .25s; }
+body.ios27 .tab { border-radius: 16px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 .tab.active { background: linear-gradient(90deg, var(--accent), #ff3b30); color: #fff; }
-.card { background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+body.ios27 .tab.active { background: linear-gradient(135deg, #0A84FF, #5E5CE6); box-shadow: 0 6px 20px rgba(10,132,255,.45); }
+.card { background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 10px; transition: background .35s, border-radius .35s, box-shadow .35s; }
+body.ios27 .card { border-radius: 22px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 10px 30px rgba(0,0,0,.55); }
 .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
 .balance { font-size: 24px; font-weight: 800; color: var(--gold); }
+body.ios27 .balance { color:#FFD60A; text-shadow:0 0 12px rgba(255,214,10,.35); }
 .items { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-.item { min-width: 110px; background: var(--card2); border-radius: 12px; padding: 6px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: transform .1s; }
+.item { min-width: 110px; background: var(--card2); border-radius: 12px; padding: 6px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: transform .12s, border-color .2s; }
+body.ios27 .item { border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); box-shadow: 0 8px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter: blur(18px); }
 .item.selected { border-color: var(--accent); transform: translateY(-2px); }
+body.ios27 .item.selected { border-color:#0A84FF; box-shadow: 0 0 0 2px #0A84FF, 0 10px 28px rgba(10,132,255,.45); }
 .item img { width: 100%; height: 64px; object-fit: contain; display: block; border-radius: 8px; background: #00000022; }
+body.ios27 .item img { background: rgba(255,255,255,0.06); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25); padding: 6px; border-radius: 14px; filter: drop-shadow(0 0 6px rgba(10,132,255,.25)); }
+body.ios27 .item.selected img { box-shadow: 0 0 0 2px #0A84FF, 0 8px 22px rgba(10,132,255,.5), inset 0 1px 0 rgba(255,255,255,.3); filter: drop-shadow(0 0 10px rgba(10,132,255,.6)); }
 .item .fallback { width: 100%; height: 64px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
 .item .name { font-size: 10px; font-weight: 700; margin-top: 4px; line-height: 1.2; min-height: 24px; }
 .item .price { font-size: 11px; color: var(--gold); margin-top: 2px; }
 .chance { text-align: center; font-size: 13px; color: var(--muted); margin: 6px 0; }
 .chance b { color: var(--green); }
-.btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; color: #fff; background: linear-gradient(90deg, var(--accent), #ff3b30); margin-top: 8px; cursor: pointer; }
+.btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; color: #fff; background: linear-gradient(90deg, var(--accent), #ff3b30); margin-top: 8px; cursor: pointer; transition: transform .12s, box-shadow .25s; }
+body.ios27 .btn { border-radius: 16px; background: linear-gradient(135deg, #0A84FF, #5E5CE6); box-shadow: 0 8px 24px rgba(10,132,255,.4); backdrop-filter: blur(10px); }
+.btn:active { transform: scale(.98); }
 .btn:disabled { opacity: .45; }
 .btn.secondary { background: var(--card2); color: var(--text); font-weight: 600; font-size: 13px; }
+body.ios27 .btn.secondary { background: rgba(255,255,255,0.08); box-shadow: none; }
 .result { text-align: center; font-size: 18px; font-weight: 800; min-height: 26px; margin: 4px 0; }
 .result.win { color: var(--green); } .result.lose { color: var(--red); }
 .small { font-size: 12px; color: var(--muted); }
 .case-open { background: var(--card2); border-radius: 12px; padding: 12px; text-align: center; margin-top: 6px; }
+body.ios27 .case-open { border-radius: 18px; }
 .case-prize { font-size: 18px; font-weight: 800; min-height: 24px; }
 .sell-btn { width: 100%; margin-top: 6px; padding: 6px; border: none; border-radius: 8px; background: var(--card2); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; }
 .reel-wrap { overflow: hidden; border-radius: 12px; background: var(--card2); height: 76px; position: relative; margin-top: 6px; }
+body.ios27 .reel-wrap { border-radius: 18px; }
 .reel { display: flex; height: 76px; will-change: transform; }
 .reel .cell { min-width: 88px; height: 76px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
 .reel .cell img { width: 64px; height: 48px; object-fit: contain; }
+body.ios27 .reel .cell img { background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
 .reel-marker { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--accent); }
-input[type="number"], input[type="text"], select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333; background: var(--card2); color: var(--text); font-size: 14px; margin-bottom: 6px; }
+input[type="number"], input[type="text"], select, textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333; background: var(--card2); color: var(--text); font-size: 14px; margin-bottom: 6px; }
+body.ios27 input, body.ios27 select, body.ios27 textarea { border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); }
 .price-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #222; font-size: 14px; }
 .price-item button { padding: 8px 12px; border: none; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
+body.ios27 .price-item button { border-radius: 12px; background: #0A84FF; }
+.profile-header { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; background: linear-gradient(135deg, #0A84FF, #5E5CE6); box-shadow: 0 6px 18px rgba(10,132,255,.4); }
+.avatar-colors { display: flex; gap: 8px; margin-top: 8px; }
+.avatar-color { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
+.avatar-color.active { border-color: #fff; }
+.gen-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.gen-item { background: var(--card2); border-radius: 12px; overflow: hidden; }
+.gen-item img { width: 100%; height: 120px; object-fit: cover; display: block; }
+.gen-item .prompt { font-size: 10px; padding: 6px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mode-switch { display: flex; gap: 8px; margin-bottom: 10px; }
+.mode-btn { flex: 1; padding: 14px; border-radius: 14px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; background: var(--card2); color: var(--text); }
+.mode-btn.active { background: linear-gradient(90deg, var(--accent), #ff3b30); color: #fff; }
+body.ios27 .mode-btn.active { background: linear-gradient(135deg, #0A84FF, #5E5CE6); }
+.subtabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.subtab { flex: 1; padding: 8px; text-align: center; border-radius: 10px; background: var(--card2); font-size: 12px; font-weight: 700; cursor: pointer; }
+.subtab.active { background: var(--accent); color: #fff; }
 </style>
 </head>
 <body>
 <h1>⚡ CS2 UPGRADER</h1>
+
+<div class="card" id="profileCard">
+  <div class="profile-header">
+    <div class="avatar" id="avatarPreview">👤</div>
+    <div style="flex:1;">
+      <div id="profileName" style="font-weight:800;font-size:16px;">Пользователь</div>
+      <div id="profileBio" class="small">Био не задано</div>
+    </div>
+    <button class="btn secondary" style="width:auto;padding:8px 12px;margin:0;" onclick="switchTab('profile')">✏️</button>
+  </div>
+</div>
 
 <div class="card">
   <div class="label">Баланс</div>
@@ -61,42 +111,70 @@ input[type="number"], input[type="text"], select { width: 100%; padding: 10px; b
 </div>
 
 <div class="tabs">
-  <div class="tab active" id="tabUpg" onclick="switchTab('upg')">Апгрейд</div>
-  <div class="tab" id="tabCases" onclick="switchTab('cases')">Кейсы</div>
-  <div class="tab" id="tabInv" onclick="switchTab('inv')">Инвентарь</div>
+  <div class="tab active" id="tabMain" onclick="switchTab('main')">Главная</div>
   <div class="tab" id="tabPrice" onclick="switchTab('price')">Прайс</div>
   <div class="tab" id="tabWallet" onclick="switchTab('wallet')">Кошелёк</div>
+  <div class="tab" id="tabStats" onclick="switchTab('stats')">Статистика</div>
   <div class="tab" id="tabSettings" onclick="switchTab('settings')">Настройки</div>
 </div>
 
-<div id="upgSection">
-  <div class="card"><div class="label">Мой предмет</div><div class="items" id="myItems"></div></div>
+<div id="mainSection">
+  <div class="mode-switch">
+    <button class="mode-btn" id="modeGen" onclick="switchTab('gen')">🎨 Генератор</button>
+    <button class="mode-btn" id="modeUpg" onclick="switchTab('upg')">⚡ Апгрейдер</button>
+  </div>
   <div class="card">
-    <div class="label">Цель апгрейда</div>
-    <div class="items" id="targetItems"></div>
-    <div class="chance">Шанс успеха: <b id="chance">—</b></div>
-    <div class="result" id="result"></div>
-    <button class="btn" id="upgradeBtn">АПГРЕЙД</button>
+    <div class="label">Последние генерации</div>
+    <div id="genGallery" class="gen-grid"><div class="small">Пока пусто</div></div>
   </div>
 </div>
 
-<div id="casesSection" style="display:none;">
+<div id="genSection" style="display:none;">
   <div class="card">
-    <div class="label">Кейсы</div>
-    <div class="items" id="caseItems"></div>
-    <div class="case-open">
-      <div class="reel-wrap" id="reelWrap" style="display:none;">
-        <div class="reel-marker"></div>
-        <div class="reel" id="reel"></div>
-      </div>
-      <div class="case-prize" id="casePrize">—</div>
-      <button class="btn" id="openCaseBtn" disabled>ОТКРЫТЬ КЕЙС</button>
+    <div class="label">Опиши, что сгенерировать</div>
+    <textarea id="prompt" placeholder="beautiful woman, naked, realistic, 8k..."></textarea>
+    <button class="btn" onclick="sendPrompt()">СГЕНЕРИРОВАТЬ</button>
+    <div class="small" style="margin-top:6px;">Промпт уйдёт в бота, картинка придёт в чат. Превью появится ниже.</div>
+  </div>
+  <div class="card">
+    <div class="label">Мои генерации</div>
+    <div id="genGallery2" class="gen-grid"><div class="small">Пока пусто</div></div>
+  </div>
+</div>
+
+<div id="upgSection" style="display:none;">
+  <div class="subtabs">
+    <div class="subtab active" id="subUpg" onclick="switchSub('upg')">Апгрейд</div>
+    <div class="subtab" id="subCases" onclick="switchSub('cases')">Кейсы</div>
+    <div class="subtab" id="subInv" onclick="switchSub('inv')">Инвентарь</div>
+  </div>
+  <div id="subUpgSection">
+    <div class="card"><div class="label">Мой предмет</div><div class="items" id="myItems"></div></div>
+    <div class="card">
+      <div class="label">Цель апгрейда</div>
+      <div class="items" id="targetItems"></div>
+      <div class="chance">Шанс успеха: <b id="chance">—</b></div>
+      <div class="result" id="result"></div>
+      <button class="btn" id="upgradeBtn">АПГРЕЙД</button>
     </div>
   </div>
-</div>
-
-<div id="invSection" style="display:none;">
-  <div class="card"><div class="label">Инвентарь</div><div class="items" id="invItems"></div></div>
+  <div id="subCasesSection" style="display:none;">
+    <div class="card">
+      <div class="label">Кейсы</div>
+      <div class="items" id="caseItems"></div>
+      <div class="case-open">
+        <div class="reel-wrap" id="reelWrap" style="display:none;">
+          <div class="reel-marker"></div>
+          <div class="reel" id="reel"></div>
+        </div>
+        <div class="case-prize" id="casePrize">—</div>
+        <button class="btn" id="openCaseBtn" disabled>ОТКРЫТЬ КЕЙС</button>
+      </div>
+    </div>
+  </div>
+  <div id="subInvSection" style="display:none;">
+    <div class="card"><div class="label">Инвентарь</div><div class="items" id="invItems"></div></div>
+  </div>
 </div>
 
 <div id="priceSection" style="display:none;">
@@ -106,7 +184,7 @@ input[type="number"], input[type="text"], select { width: 100%; padding: 10px; b
     <div class="price-item"><span>7 дней — 70 ₽ / 28 ⭐</span><button onclick="buyPlan('t_7', 70)">Купить</button></div>
     <div class="price-item"><span>30 дней — 300 ₽ / 160 ⭐</span><button onclick="buyPlan('t_30', 300)">Купить</button></div>
     <div class="price-item"><span>Навсегда — 450 ₽ / 270 ⭐</span><button onclick="buyPlan('t_0', 450)">Купить</button></div>
-    <div class="small" style="margin-top:6px;">Покупка создаёт заявку в боте. После оплаты админ подтвердит подписку.</div>
+    <div class="small" style="margin-top:6px;">Покупка создаёт заявку в боте.</div>
   </div>
 </div>
 
@@ -124,13 +202,27 @@ input[type="number"], input[type="text"], select { width: 100%; padding: 10px; b
   </div>
 </div>
 
+<div id="statsSection" style="display:none;">
+  <div class="card">
+    <div class="label">Ваша статистика</div>
+    <div class="small" id="statTime">Время в приложении: 0 мин</div>
+    <div class="small" id="statDep">Вложено: 0 ₽</div>
+    <div class="small" id="statBet">Ставок: 0 ₽</div>
+  </div>
+  <div class="card">
+    <div class="label">Общий онлайн</div>
+    <div class="small">Пользователей: <b id="statUsers">—</b></div>
+    <div class="small">Сейчас в приложении: <b id="statOnline">—</b></div>
+  </div>
+</div>
+
 <div id="settingsSection" style="display:none;">
   <div class="card">
     <div class="label">Тема</div>
     <select id="themeSelect" onchange="applyTheme(this.value)">
       <option value="dark">Тёмная</option>
       <option value="light">Светлая</option>
-      <option value="ios">iPhone</option>
+      <option value="ios27">iOS 27</option>
       <option value="neon">Неон</option>
     </select>
   </div>
@@ -141,235 +233,262 @@ input[type="number"], input[type="text"], select { width: 100%; padding: 10px; b
   </div>
 </div>
 
+<div id="profileSection" style="display:none;">
+  <div class="card">
+    <div class="label">Профиль</div>
+    <div class="profile-header" style="margin-bottom:10px;">
+      <div class="avatar" id="avatarPreview2">👤</div>
+      <div style="flex:1;">
+        <input type="text" id="editName" placeholder="Имя" maxlength="24">
+        <input type="text" id="editBio" placeholder="Био" maxlength="60">
+      </div>
+    </div>
+    <div class="label">Аватар (эмодзи)</div>
+    <input type="text" id="editAvatar" placeholder="Например: 🐺" maxlength="4">
+    <div class="label">Цвет аватара</div>
+    <div class="avatar-colors" id="avatarColors"></div>
+    <button class="btn" onclick="saveProfile()">Сохранить профиль</button>
+  </div>
+</div>
+
 <script>
 const tg = window.Telegram.WebApp; tg.ready(); tg.expand();
-
-const RARITY_COLORS = {
-  milspec: ["#1e3a8a", "#3b82f6"],
-  restricted: ["#4c1d95", "#a855f7"],
-  classified: ["#831843", "#ec4899"],
-  covert: ["#7f1d1d", "#ff3b30"],
-  gold: ["#78350f", "#ffd60a"]
-};
-
+const tgUser = tg.initDataUnsafe?.user;
+const RARITY_COLORS = { milspec:["#1e3a8a","#3b82f6"], restricted:["#4c1d95","#a855f7"], classified:["#831843","#ec4899"], covert:["#7f1d1d","#ff3b30"], gold:["#78350f","#ffd60a"] };
 const ITEMS = [
-  { id: 1, name: "AK-47 Redline", price: 2500, rarity: "classified", img: "img/m4a1.svg" },
-  { id: 2, name: "M4A4 Howl", price: 85000, rarity: "covert", img: "img/m4a1.svg" },
-  { id: 3, name: "AWP Dragon Lore", price: 200000, rarity: "gold", img: "img/knife_butterfly.svg" },
-  { id: 4, name: "Karambit Fade", price: 150000, rarity: "gold", img: "img/knife_karambit.svg" },
-  { id: 5, name: "USP-S Kill Confirmed", price: 4200, rarity: "covert", img: "img/usp_silencer.svg" },
-  { id: 6, name: "Glock-18 Fade", price: 18000, rarity: "restricted", img: "img/glock.svg" },
-  { id: 7, name: "Butterfly Sapphire", price: 450000, rarity: "gold", img: "img/knife_butterfly.svg" },
-  { id: 8, name: "Desert Eagle Blaze", price: 12000, rarity: "classified", img: "img/knife_m9_bayonet.svg" },
-  { id: 9, name: "P90 Asiimov", price: 3800, rarity: "classified", img: "img/p90.svg" },
-  { id: 10, name: "MP9 Starlight", price: 900, rarity: "milspec", img: "img/mp9.svg" },
-  { id: 11, name: "AK-47 Fire Serpent", price: 120000, rarity: "covert", img: "img/m4a1.svg" },
-  { id: 12, name: "M4A1-S Printstream", price: 65000, rarity: "covert", img: "img/m4a1.svg" },
-  { id: 13, name: "AWP Asiimov", price: 9500, rarity: "covert", img: "img/knife_butterfly.svg" },
-  { id: 14, name: "AK-47 Vulcan", price: 15000, rarity: "covert", img: "img/m4a1.svg" },
-  { id: 15, name: "Desert Eagle Printstream", price: 28000, rarity: "covert", img: "img/knife_m9_bayonet.svg" },
-  { id: 16, name: "SSG 08 Blood in the Water", price: 25000, rarity: "covert", img: "img/knife_m9_bayonet.svg" },
-  { id: 17, name: "M4A4 Asiimov", price: 5500, rarity: "covert", img: "img/m4a1.svg" },
-  { id: 18, name: "Glock-18 Water Elemental", price: 3200, rarity: "classified", img: "img/glock.svg" },
-  { id: 19, name: "Karambit Doppler", price: 180000, rarity: "gold", img: "img/knife_karambit.svg" },
-  { id: 20, name: "Bayonet Ruby", price: 300000, rarity: "gold", img: "img/knife_m9_bayonet.svg" }
+  { id:1, name:"AK-47 Redline", price:2500, rarity:"classified", img:"img/m4a1.svg" },
+  { id:2, name:"M4A4 Howl", price:85000, rarity:"covert", img:"img/m4a1.svg" },
+  { id:3, name:"AWP Dragon Lore", price:200000, rarity:"gold", img:"img/knife_butterfly.svg" },
+  { id:4, name:"Karambit Fade", price:150000, rarity:"gold", img:"img/knife_karambit.svg" },
+  { id:5, name:"USP-S Kill Confirmed", price:4200, rarity:"covert", img:"img/usp_silencer.svg" },
+  { id:6, name:"Glock-18 Fade", price:18000, rarity:"restricted", img:"img/glock.svg" },
+  { id:7, name:"Butterfly Sapphire", price:450000, rarity:"gold", img:"img/knife_butterfly.svg" },
+  { id:8, name:"Desert Eagle Blaze", price:12000, rarity:"classified", img:"img/knife_m9_bayonet.svg" },
+  { id:9, name:"P90 Asiimov", price:3800, rarity:"classified", img:"img/p90.svg" },
+  { id:10, name:"MP9 Starlight", price:900, rarity:"milspec", img:"img/mp9.svg" },
+  { id:11, name:"AK-47 Fire Serpent", price:120000, rarity:"covert", img:"img/m4a1.svg" },
+  { id:12, name:"M4A1-S Printstream", price:65000, rarity:"covert", img:"img/m4a1.svg" },
+  { id:13, name:"AWP Asiimov", price:9500, rarity:"covert", img:"img/knife_butterfly.svg" },
+  { id:14, name:"AK-47 Vulcan", price:15000, rarity:"covert", img:"img/m4a1.svg" },
+  { id:15, name:"Desert Eagle Printstream", price:28000, rarity:"covert", img:"img/knife_m9_bayonet.svg" },
+  { id:16, name:"SSG 08 Blood in the Water", price:25000, rarity:"covert", img:"img/knife_m9_bayonet.svg" },
+  { id:17, name:"M4A4 Asiimov", price:5500, rarity:"covert", img:"img/m4a1.svg" },
+  { id:18, name:"Glock-18 Water Elemental", price:3200, rarity:"classified", img:"img/glock.svg" },
+  { id:19, name:"Karambit Doppler", price:180000, rarity:"gold", img:"img/knife_karambit.svg" },
+  { id:20, name:"Bayonet Ruby", price:300000, rarity:"gold", img:"img/knife_m9_bayonet.svg" }
 ];
-
 const CASES = [
-  { id: 101, name: "Case Prime", price: 500, rarity: "milspec", img: "img/p90.svg" },
-  { id: 102, name: "Case Gamma", price: 1500, rarity: "restricted", img: "img/mp9.svg" },
-  { id: 103, name: "Case Spectrum", price: 3000, rarity: "classified", img: "img/glock.svg" },
-  { id: 104, name: "Case Operation", price: 5000, rarity: "covert", img: "img/m4a1.svg" }
+  { id:101, name:"Case Prime", price:500, rarity:"milspec", img:"img/p90.svg" },
+  { id:102, name:"Case Gamma", price:1500, rarity:"restricted", img:"img/mp9.svg" },
+  { id:103, name:"Case Spectrum", price:3000, rarity:"classified", img:"img/glock.svg" },
+  { id:104, name:"Case Operation", price:5000, rarity:"covert", img:"img/m4a1.svg" }
 ];
 
-let state = JSON.parse(localStorage.getItem("upgrader_state_v2") || "null");
-if (!state) { state = { balance: 0, inventory: [10, 9], my: null, target: null, currentCase: null, history: [], theme: "dark" }; save(); }
+let state = JSON.parse(localStorage.getItem("upgrader_state_v5") || "null");
+if (!state) state = { balance:0, inventory:[10,9], my:null, target:null, currentCase:null, history:[], theme:"dark", profile:{name:tgUser?.username || "User", bio:"", avatar:"👤", color:"#0A84FF"}, gens:[], totalBet:0 };
 if (!state.theme) state.theme = "dark";
+if (!state.profile) state.profile = {name:tgUser?.username || "User", bio:"", avatar:"👤", color:"#0A84FF"};
+if (!state.gens) state.gens = [];
+if (state.totalBet === undefined) state.totalBet = 0;
 
-function save() { localStorage.setItem("upgrader_state_v2", JSON.stringify(state)); }
-function fmt(n) { return n.toLocaleString("ru-RU") + " ₽"; }
+function save(){ localStorage.setItem("upgrader_state_v5", JSON.stringify(state)); }
+function fmt(n){ return n.toLocaleString("ru-RU")+" ₽"; }
 
-function applyTheme(t) {
-  document.body.classList.remove("light", "neon", "ios");
-  if (t === "light") document.body.classList.add("light");
-  if (t === "neon") document.body.classList.add("neon");
-  if (t === "ios") document.body.classList.add("ios");
+function applyTheme(t){
+  document.body.classList.remove("light","neon","ios27");
+  if(t==="light") document.body.classList.add("light");
+  if(t==="neon") document.body.classList.add("neon");
+  if(t==="ios27") document.body.classList.add("ios27");
   state.theme = t; save();
 }
 
-function switchTab(name) {
-  ['Upg','Cases','Inv','Price','Wallet','Settings'].forEach(x => document.getElementById('tab'+x).classList.remove('active'));
-  const map = {upg:'Upg', cases:'Cases', inv:'Inv', price:'Price', wallet:'Wallet', settings:'Settings'};
-  document.getElementById('tab'+map[name]).classList.add('active');
-  document.getElementById('upgSection').style.display = name==='upg'?'block':'none';
-  document.getElementById('casesSection').style.display = name==='cases'?'block':'none';
-  document.getElementById('invSection').style.display = name==='inv'?'block':'none';
-  document.getElementById('priceSection').style.display = name==='price'?'block':'none';
-  document.getElementById('walletSection').style.display = name==='wallet'?'block':'none';
-  document.getElementById('settingsSection').style.display = name==='settings'?'block':'none';
+function switchTab(name){
+  const tabs = ["Main","Price","Wallet","Stats","Settings"];
+  tabs.forEach(x=>document.getElementById('tab'+x).classList.remove('active'));
+  const map = {main:"Main",price:"Price",wallet:"Wallet",stats:"Stats",settings:"Settings"};
+  if(map[name]) document.getElementById('tab'+map[name]).classList.add('active');
+  const sections = ["main","gen","upg","price","wallet","stats","settings","profile"];
+  sections.forEach(s=>document.getElementById(""+s+"Section").style.display = (s===name?'block':'none'));
+  if(name==="main"){ document.getElementById('modeGen').classList.remove('active'); document.getElementById('modeUpg').classList.remove('active'); }
+  if(name==="gen"){ document.getElementById('modeGen').classList.add('active'); document.getElementById('modeUpg').classList.remove('active'); renderGens(); }
+  if(name==="upg"){ document.getElementById('modeUpg').classList.add('active'); document.getElementById('modeGen').classList.remove('active'); switchSub('upg'); }
+  if(name==="profile"){ renderProfile(); }
+  if(name==="stats"){ renderStats(); }
 }
 
-function itemHTML(item, selected) {
-  const [c1, c2] = RARITY_COLORS[item.rarity] || RARITY_COLORS.milspec;
+function switchSub(name){
+  ['Upg','Cases','Inv'].forEach(x=>document.getElementById('sub'+x).classList.remove('active'));
+  document.getElementById('sub' + (name==='upg'?'Upg':name==='cases'?'Cases':'Inv')).classList.add('active');
+  document.getElementById('subUpgSection').style.display = name==='upg'?'block':'none';
+  document.getElementById('subCasesSection').style.display = name==='cases'?'block':'none';
+  document.getElementById('subInvSection').style.display = name==='inv'?'block':'none';
+}
+
+function renderProfile(){
+  const p = state.profile;
+  document.getElementById('avatarPreview').innerText = p.avatar;
+  document.getElementById('avatarPreview').style.background = p.color;
+  document.getElementById('avatarPreview2').innerText = p.avatar;
+  document.getElementById('avatarPreview2').style.background = p.color;
+  document.getElementById('profileName').innerText = p.name;
+  document.getElementById('profileBio').innerText = p.bio || "Био не задано";
+  document.getElementById('editName').value = p.name;
+  document.getElementById('editBio').value = p.bio;
+  document.getElementById('editAvatar').value = p.avatar;
+  const colors = ["#0A84FF","#5E5CE6","#30D158","#FF9F0A","#FF375F","#BF5AF2"];
+  const cont = document.getElementById('avatarColors'); cont.innerHTML = "";
+  colors.forEach(c=>{
+    const d = document.createElement("div"); d.className = "avatar-color"+(p.color===c?" active":"");
+    d.style.background = c; d.onclick = ()=>{ state.profile.color = c; save(); renderProfile(); };
+    cont.appendChild(d);
+  });
+}
+function saveProfile(){
+  state.profile.name = document.getElementById('editName').value.trim() || "User";
+  state.profile.bio = document.getElementById('editBio').value.trim();
+  state.profile.avatar = document.getElementById('editAvatar').value.trim() || "👤";
+  save(); renderProfile(); switchTab('main');
+  tg.sendData(JSON.stringify({action:"update_profile", profile:state.profile}));
+}
+
+function renderGens(){
+  const html = state.gens.length ? state.gens.slice(-6).reverse().map(g=>
+    `<div class="gen-item"><img src="https://image.pollinations.ai/prompt/${encodeURIComponent(g.prompt)}?width=400&height=400&nologo=true&model=flux" onerror="this.style.display='none'"><div class="prompt">${g.prompt}</div></div>`
+  ).join("") : '<div class="small">Пока пусто</div>';
+  document.getElementById('genGallery').innerHTML = html;
+  document.getElementById('genGallery2').innerHTML = html;
+}
+
+function renderStats(){
+  const el = document.getElementById('statTime');
+  if(el) el.innerText = "Время в приложении: " + Math.floor((Date.now()-sessionStart)/60000) + " мин";
+  const dep = state.totalDeposit || 0;
+  const bet = state.totalBet || 0;
+  document.getElementById('statDep').innerText = "Вложено: " + fmt(dep);
+  document.getElementById('statBet').innerText = "Ставок: " + fmt(bet);
+  document.getElementById('statUsers').innerText = state.totalUsers || "—";
+  document.getElementById('statOnline').innerText = state.online || "—";
+}
+
+function itemHTML(item, selected){
+  const [c1,c2] = RARITY_COLORS[item.rarity] || RARITY_COLORS.milspec;
   const bg = `background:linear-gradient(135deg,${c1},${c2})`;
-  return `<div class="item ${selected ? 'selected' : ''}">
-    ${item.img ? `<img src="${item.img}" loading="lazy" onerror="this.outerHTML='<div class=\\'fallback\\' style=\\'${bg}\\'>🔫</div>'">` : `<div class="fallback" style="${bg}">🔫</div>`}
-    <div class="name">${item.name}</div>
-    <div class="price">${fmt(item.price)}</div>
-  </div>`;
+  return `<div class="item ${selected?'selected':''}">${item.img?`<img src="${item.img}" loading="lazy" onerror="this.outerHTML='<div class=\\'fallback\\' style=\\'${bg}\\'>🔫</div>'">`:`<div class="fallback" style="${bg}">🔫</div>`}<div class="name">${item.name}</div><div class="price">${fmt(item.price)}</div></div>`;
 }
 
-function render() {
+function render(){
   document.getElementById("balance").innerText = fmt(state.balance);
-
-  const myEl = document.getElementById("myItems"); myEl.innerHTML = "";
-  const owned = ITEMS.filter(i => state.inventory.includes(i.id));
-  if (!owned.length) myEl.innerHTML = '<div class="small">Инвентарь пуст</div>';
-  owned.forEach(item => {
-    const wrap = document.createElement("div"); wrap.innerHTML = itemHTML(item, state.my === item.id);
-    wrap.firstChild.onclick = () => { state.my = item.id; save(); render(); };
-    myEl.appendChild(wrap.firstChild);
+  const myEl = document.getElementById("myItems"); myEl.innerHTML="";
+  const owned = ITEMS.filter(i=>state.inventory.includes(i.id));
+  if(!owned.length) myEl.innerHTML='<div class="small">Инвентарь пуст</div>';
+  owned.forEach(item=>{
+    const w=document.createElement("div"); w.innerHTML=itemHTML(item,state.my===item.id);
+    w.firstChild.onclick=()=>{state.my=item.id;save();render();}; myEl.appendChild(w.firstChild);
   });
-
-  const targetEl = document.getElementById("targetItems"); targetEl.innerHTML = "";
-  ITEMS.forEach(item => {
-    const wrap = document.createElement("div"); wrap.innerHTML = itemHTML(item, state.target === item.id);
-    wrap.firstChild.onclick = () => { state.target = item.id; save(); render(); };
-    targetEl.appendChild(wrap.firstChild);
+  const tEl=document.getElementById("targetItems"); tEl.innerHTML="";
+  ITEMS.forEach(item=>{
+    const w=document.createElement("div"); w.innerHTML=itemHTML(item,state.target===item.id);
+    w.firstChild.onclick=()=>{state.target=item.id;save();render();}; tEl.appendChild(w.firstChild);
   });
-
-  const myItem = ITEMS.find(i => i.id === state.my), targetItem = ITEMS.find(i => i.id === state.target);
-  if (myItem && targetItem) {
-    const chance = Math.min(100, Math.floor((myItem.price / targetItem.price) * 100));
-    document.getElementById("chance").innerText = chance + "%";
-    document.getElementById("upgradeBtn").disabled = false;
-  } else {
-    document.getElementById("chance").innerText = "—";
-    document.getElementById("upgradeBtn").disabled = true;
+  const myItem=ITEMS.find(i=>i.id===state.my), targetItem=ITEMS.find(i=>i.id===state.target);
+  if(myItem&&targetItem){
+    const chance=Math.min(100,Math.floor((myItem.price/targetItem.price)*100));
+    document.getElementById("chance").innerText=chance+"%";
+    document.getElementById("upgradeBtn").disabled=false;
+  }else{
+    document.getElementById("chance").innerText="—"; document.getElementById("upgradeBtn").disabled=true;
   }
-
-  const caseEl = document.getElementById("caseItems"); caseEl.innerHTML = "";
-  CASES.forEach(c => {
-    const el = document.createElement("div"); el.className = "item" + (state.currentCase === c.id ? " selected" : "");
-    const [c1, c2] = RARITY_COLORS[c.rarity];
-    el.innerHTML = `<img src="${c.img}" loading="lazy" style="background:linear-gradient(135deg,${c1},${c2})" onerror="this.style.display='none'"><div class="name">${c.name}</div><div class="price">${fmt(c.price)}</div>`;
-    el.onclick = () => { state.currentCase = c.id; save(); render(); };
-    caseEl.appendChild(el);
+  const cEl=document.getElementById("caseItems"); cEl.innerHTML="";
+  CASES.forEach(c=>{
+    const el=document.createElement("div"); el.className="item"+(state.currentCase===c.id?" selected":"");
+    const [c1,c2]=RARITY_COLORS[c.rarity];
+    el.innerHTML=`<img src="${c.img}" loading="lazy" style="background:linear-gradient(135deg,${c1},${c2})" onerror="this.style.display='none'"><div class="name">${c.name}</div><div class="price">${fmt(c.price)}</div>`;
+    el.onclick=()=>{state.currentCase=c.id;save();render();}; cEl.appendChild(el);
   });
-  document.getElementById("openCaseBtn").disabled = !state.currentCase || state.balance < 500;
-
-  const invEl = document.getElementById("invItems"); invEl.innerHTML = "";
-  if (!owned.length) invEl.innerHTML = '<div class="small">Инвентарь пуст</div>';
-  owned.forEach(item => {
-    const wrap = document.createElement("div"); wrap.innerHTML = itemHTML(item, false);
-    const btn = document.createElement("button"); btn.className = "sell-btn"; btn.innerText = "Продать +" + fmt(item.price);
-    btn.onclick = () => sellItem(item.id);
-    wrap.firstChild.appendChild(btn);
-    invEl.appendChild(wrap.firstChild);
+  document.getElementById("openCaseBtn").disabled=!state.currentCase||state.balance<500;
+  const iEl=document.getElementById("invItems"); iEl.innerHTML="";
+  if(!owned.length) iEl.innerHTML='<div class="small">Инвентарь пуст</div>';
+  owned.forEach(item=>{
+    const w=document.createElement("div"); w.innerHTML=itemHTML(item,false);
+    const b=document.createElement("button"); b.className="sell-btn"; b.innerText="Продать +"+fmt(item.price);
+    b.onclick=()=>sellItem(item.id); w.firstChild.appendChild(b); iEl.appendChild(w.firstChild);
   });
 }
 
-function sellItem(id) {
-  const item = ITEMS.find(i => i.id === id);
-  if (!item || !state.inventory.includes(id)) return;
-  state.inventory = state.inventory.filter(x => x !== id);
-  state.balance += item.price;
-  if (state.my === id) state.my = null;
+function sellItem(id){
+  const item=ITEMS.find(i=>i.id===id);
+  if(!item||!state.inventory.includes(id)) return;
+  state.inventory=state.inventory.filter(x=>x!==id);
+  state.balance+=item.price;
+  if(state.my===id) state.my=null;
   save(); render();
-  tg.sendData(JSON.stringify({ action: "update_balance", balance: state.balance }));
+  tg.sendData(JSON.stringify({action:"update_balance", balance:state.balance}));
 }
 
-document.getElementById("upgradeBtn").onclick = () => {
-  const myItem = ITEMS.find(i => i.id === state.my), targetItem = ITEMS.find(i => i.id === state.target);
-  if (!myItem || !targetItem) return;
-  const chance = Math.min(100, Math.floor((myItem.price / targetItem.price) * 100));
-  const win = Math.random() * 100 < chance;
-  const resEl = document.getElementById("result");
-  if (win) {
-    state.inventory = state.inventory.filter(id => id !== myItem.id);
-    state.inventory.push(targetItem.id);
-    resEl.innerText = "УСПЕХ! + " + targetItem.name; resEl.className = "result win";
-  } else {
-    state.inventory = state.inventory.filter(id => id !== myItem.id);
-    resEl.innerText = "ПРОВАЛ! Предмет потерян"; resEl.className = "result lose";
-  }
-  state.my = null; state.target = null; save();
-  setTimeout(() => { resEl.innerText = ""; resEl.className = "result"; }, 2500);
+document.getElementById("upgradeBtn").onclick=()=>{
+  const myItem=ITEMS.find(i=>i.id===state.my), targetItem=ITEMS.find(i=>i.id===state.target);
+  if(!myItem||!targetItem) return;
+  const chance=Math.min(100,Math.floor((myItem.price/targetItem.price)*100));
+  const win=Math.random()*100<chance;
+  const resEl=document.getElementById("result");
+  state.totalBet = (state.totalBet||0) + myItem.price;
+  if(win){ state.inventory=state.inventory.filter(id=>id!==myItem.id); state.inventory.push(targetItem.id); resEl.innerText="УСПЕХ! + "+targetItem.name; resEl.className="result win"; }
+  else { state.inventory=state.inventory.filter(id=>id!==myItem.id); resEl.innerText="ПРОВАЛ! Предмет потерян"; resEl.className="result lose"; }
+  state.my=null; state.target=null; save();
+  tg.sendData(JSON.stringify({action:"bet", amount:myItem.price}));
+  setTimeout(()=>{resEl.innerText="";resEl.className="result";},2500);
   render();
 };
 
-document.getElementById("openCaseBtn").onclick = () => {
-  const c = CASES.find(x => x.id === state.currentCase);
-  if (!c || state.balance < 500) return;
-  state.balance -= 500; save(); render();
-  const roll = Math.random();
-  let rarity = "milspec";
-  if (roll < 0.0026) rarity = "gold";
-  else if (roll < 0.009) rarity = "covert";
-  else if (roll < 0.041) rarity = "classified";
-  else if (roll < 0.20) rarity = "restricted";
-  const pool = ITEMS.filter(i => i.rarity === rarity);
-  const prize = pool[Math.floor(Math.random() * pool.length)];
-
-  const wrap = document.getElementById("reelWrap"), reel = document.getElementById("reel");
-  wrap.style.display = "block";
-  reel.innerHTML = "";
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < 30; i++) {
-    const it = i === 25 ? prize : ITEMS[Math.floor(Math.random() * ITEMS.length)];
-    const div = document.createElement("div"); div.className = "cell";
-    div.innerHTML = `<img src="${it.img}" loading="lazy" onerror="this.style.display='none'">`;
-    frag.appendChild(div);
-  }
+document.getElementById("openCaseBtn").onclick=()=>{
+  const c=CASES.find(x=>x.id===state.currentCase);
+  if(!c||state.balance<500) return;
+  state.balance-=500; state.totalBet=(state.totalBet||0)+500; save(); render();
+  tg.sendData(JSON.stringify({action:"bet", amount:500}));
+  const roll=Math.random(); let rarity="milspec";
+  if(roll<0.0026) rarity="gold"; else if(roll<0.009) rarity="covert"; else if(roll<0.041) rarity="classified"; else if(roll<0.20) rarity="restricted";
+  const pool=ITEMS.filter(i=>i.rarity===rarity); const prize=pool[Math.floor(Math.random()*pool.length)];
+  const wrap=document.getElementById("reelWrap"), reel=document.getElementById("reel");
+  wrap.style.display="block"; reel.innerHTML="";
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<30;i++){ const it=i===25?prize:ITEMS[Math.floor(Math.random()*ITEMS.length)]; const div=document.createElement("div"); div.className="cell"; div.innerHTML=`<img src="${it.img}" loading="lazy" onerror="this.style.display='none'">`; frag.appendChild(div); }
   reel.appendChild(frag);
-  const cellW = 88;
-  const offset = 25 * cellW - (wrap.clientWidth / 2 - cellW / 2);
-  reel.style.transition = "none"; reel.style.transform = "translateX(0)";
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      reel.style.transition = "transform 2s cubic-bezier(0.2,0.8,0.2,1)";
-      reel.style.transform = `translateX(-${offset}px)`;
-    });
-  });
-  setTimeout(() => {
-    state.inventory.push(prize.id);
-    document.getElementById("casePrize").innerText = "🎉 " + prize.name + " (" + fmt(prize.price) + ")";
-    wrap.style.display = "none";
-    save(); render();
-  }, 2100);
+  const cellW=88; const offset=25*cellW-(wrap.clientWidth/2-cellW/2);
+  reel.style.transition="none"; reel.style.transform="translateX(0)";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{reel.style.transition="transform 2s cubic-bezier(0.2,0.8,0.2,1)"; reel.style.transform=`translateX(-${offset}px)`;}));
+  setTimeout(()=>{ state.inventory.push(prize.id); document.getElementById("casePrize").innerText="🎉 "+prize.name+" ("+fmt(prize.price)+")"; wrap.style.display="none"; save(); render(); },2100);
 };
 
-function buyPlan(key, price) {
-  tg.sendData(JSON.stringify({ action: "buy_plan", plan: key, price }));
+function sendPrompt(){
+  const p=document.getElementById("prompt").value.trim();
+  if(!p) return;
+  state.gens.push({prompt:p, ts:Date.now()});
+  if(state.gens.length>30) state.gens.shift();
+  save(); renderGens();
+  tg.sendData("gen:"+p);
   tg.close();
 }
 
-function requestDeposit() {
-  const amount = parseInt(document.getElementById("depAmount").value);
-  if (!amount || amount <= 0) return;
-  tg.sendData(JSON.stringify({ action: "deposit_request", amount }));
-  tg.close();
-}
-function requestWithdraw() {
-  const amount = parseInt(document.getElementById("wdAmount").value);
-  if (!amount || amount <= 0) return;
-  tg.sendData(JSON.stringify({ action: "withdraw_request", amount }));
-  tg.close();
+function buyPlan(key, price){ tg.close(); window.open("https://t.me/Chinavpntbot?start=buy_"+key,"_blank"); }
+function requestDeposit(){ const a=parseInt(document.getElementById("depAmount").value); if(!a||a<=0) return; state.totalDeposit=(state.totalDeposit||0)+a; save(); tg.close(); window.open("https://t.me/Chinavpntbot?start=deposit_"+a,"_blank"); }
+function requestWithdraw(){ const a=parseInt(document.getElementById("wdAmount").value); if(!a||a<=0) return; tg.close(); window.open("https://t.me/Chinavpntbot?start=withdraw_"+a,"_blank"); }
+
+function playCoin(){
+  if(state.balance<100){ document.getElementById("gameResult").innerText="Нет средств"; return; }
+  state.balance-=100; state.totalBet=(state.totalBet||0)+100;
+  const win=Math.random()<0.5; if(win) state.balance+=200;
+  document.getElementById("gameResult").innerText = win?"🪙 Орел! +100 ₽":"🪙 Решка! -100 ₽";
+  document.getElementById("gameResult").className = win?"result win":"result lose";
+  save(); render(); tg.sendData(JSON.stringify({action:"bet",amount:100}));
 }
 
-function playCoin() {
-  if (state.balance < 100) { document.getElementById("gameResult").innerText = "Нет средств"; return; }
-  state.balance -= 100;
-  const win = Math.random() < 0.5;
-  if (win) state.balance += 200;
-  document.getElementById("gameResult").innerText = win ? "🪙 Орел! +100 ₽" : "🪙 Решка! -100 ₽";
-  document.getElementById("gameResult").className = win ? "result win" : "result lose";
-  save(); render();
-  tg.sendData(JSON.stringify({ action: "update_balance", balance: state.balance }));
-}
+const sessionStart = Date.now();
+setInterval(()=>{ const el=document.getElementById('statTime'); if(el) el.innerText="Время в приложении: "+Math.floor((Date.now()-sessionStart)/60000)+" мин"; }, 10000);
 
 applyTheme(state.theme);
 document.getElementById("themeSelect").value = state.theme;
+renderProfile();
+renderGens();
 render();
 </script>
 </body>
