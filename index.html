@@ -134,7 +134,7 @@ body.ios27 .mode-btn.active { background: linear-gradient(135deg, #0A84FF, #5E5C
     <div class="label">Опиши, что сгенерировать</div>
     <textarea id="prompt" placeholder="beautiful woman, naked, realistic, 8k..."></textarea>
     <button class="btn" onclick="sendPrompt()">СГЕНЕРИРОВАТЬ</button>
-    <div class="small" style="margin-top:6px;">Промпт уйдёт в бота, картинка придёт в чат. Превью появится ниже.</div>
+    <div class="small" style="margin-top:6px;">Промпт уйдёт в бота, картинка придёт в чат.</div>
   </div>
   <div class="card">
     <div class="label">Мои генерации</div>
@@ -184,7 +184,6 @@ body.ios27 .mode-btn.active { background: linear-gradient(135deg, #0A84FF, #5E5C
     <div class="price-item"><span>7 дней — 70 ₽ / 28 ⭐</span><button onclick="buyPlan('t_7', 70)">Купить</button></div>
     <div class="price-item"><span>30 дней — 300 ₽ / 160 ⭐</span><button onclick="buyPlan('t_30', 300)">Купить</button></div>
     <div class="price-item"><span>Навсегда — 450 ₽ / 270 ⭐</span><button onclick="buyPlan('t_0', 450)">Купить</button></div>
-    <div class="small" style="margin-top:6px;">Покупка создаёт заявку в боте.</div>
   </div>
 </div>
 
@@ -212,7 +211,6 @@ body.ios27 .mode-btn.active { background: linear-gradient(135deg, #0A84FF, #5E5C
   <div class="card">
     <div class="label">Общий онлайн</div>
     <div class="small">Пользователей: <b id="statUsers">—</b></div>
-    <div class="small">Сейчас в приложении: <b id="statOnline">—</b></div>
   </div>
 </div>
 
@@ -254,6 +252,7 @@ body.ios27 .mode-btn.active { background: linear-gradient(135deg, #0A84FF, #5E5C
 <script>
 const tg = window.Telegram.WebApp; tg.ready(); tg.expand();
 const tgUser = tg.initDataUnsafe?.user;
+const BOT_USERNAME = "Generatorcccbot";
 const RARITY_COLORS = { milspec:["#1e3a8a","#3b82f6"], restricted:["#4c1d95","#a855f7"], classified:["#831843","#ec4899"], covert:["#7f1d1d","#ff3b30"], gold:["#78350f","#ffd60a"] };
 const ITEMS = [
   { id:1, name:"AK-47 Redline", price:2500, rarity:"classified", img:"img/m4a1.svg" },
@@ -284,14 +283,15 @@ const CASES = [
   { id:104, name:"Case Operation", price:5000, rarity:"covert", img:"img/m4a1.svg" }
 ];
 
-let state = JSON.parse(localStorage.getItem("upgrader_state_v5") || "null");
-if (!state) state = { balance:0, inventory:[10,9], my:null, target:null, currentCase:null, history:[], theme:"dark", profile:{name:tgUser?.username || "User", bio:"", avatar:"👤", color:"#0A84FF"}, gens:[], totalBet:0 };
+let state = JSON.parse(localStorage.getItem("upgrader_state_v6") || "null");
+if (!state) state = { balance:0, inventory:[10,9], my:null, target:null, currentCase:null, history:[], theme:"dark", profile:{name:tgUser?.username || "User", bio:"", avatar:"👤", color:"#0A84FF"}, gens:[], totalBet:0, totalDeposit:0, totalUsers:null };
 if (!state.theme) state.theme = "dark";
 if (!state.profile) state.profile = {name:tgUser?.username || "User", bio:"", avatar:"👤", color:"#0A84FF"};
 if (!state.gens) state.gens = [];
 if (state.totalBet === undefined) state.totalBet = 0;
+if (state.totalDeposit === undefined) state.totalDeposit = 0;
 
-function save(){ localStorage.setItem("upgrader_state_v5", JSON.stringify(state)); }
+function save(){ localStorage.setItem("upgrader_state_v6", JSON.stringify(state)); }
 function fmt(n){ return n.toLocaleString("ru-RU")+" ₽"; }
 
 function applyTheme(t){
@@ -360,14 +360,10 @@ function renderGens(){
 }
 
 function renderStats(){
-  const el = document.getElementById('statTime');
-  if(el) el.innerText = "Время в приложении: " + Math.floor((Date.now()-sessionStart)/60000) + " мин";
-  const dep = state.totalDeposit || 0;
-  const bet = state.totalBet || 0;
-  document.getElementById('statDep').innerText = "Вложено: " + fmt(dep);
-  document.getElementById('statBet').innerText = "Ставок: " + fmt(bet);
+  document.getElementById('statTime').innerText = "Время в приложении: " + Math.floor((Date.now()-sessionStart)/60000) + " мин";
+  document.getElementById('statDep').innerText = "Вложено: " + fmt(state.totalDeposit||0);
+  document.getElementById('statBet').innerText = "Ставок: " + fmt(state.totalBet||0);
   document.getElementById('statUsers').innerText = state.totalUsers || "—";
-  document.getElementById('statOnline').innerText = state.online || "—";
 }
 
 function itemHTML(item, selected){
@@ -469,9 +465,9 @@ function sendPrompt(){
   tg.close();
 }
 
-function buyPlan(key, price){ tg.close(); window.open("https://t.me/Chinavpntbot?start=buy_"+key,"_blank"); }
-function requestDeposit(){ const a=parseInt(document.getElementById("depAmount").value); if(!a||a<=0) return; state.totalDeposit=(state.totalDeposit||0)+a; save(); tg.close(); window.open("https://t.me/Chinavpntbot?start=deposit_"+a,"_blank"); }
-function requestWithdraw(){ const a=parseInt(document.getElementById("wdAmount").value); if(!a||a<=0) return; tg.close(); window.open("https://t.me/Chinavpntbot?start=withdraw_"+a,"_blank"); }
+function buyPlan(key, price){ tg.close(); window.open("https://t.me/"+BOT_USERNAME+"?start=buy_"+key,"_blank"); }
+function requestDeposit(){ const a=parseInt(document.getElementById("depAmount").value); if(!a||a<=0) return; state.totalDeposit=(state.totalDeposit||0)+a; save(); tg.close(); window.open("https://t.me/"+BOT_USERNAME+"?start=deposit_"+a,"_blank"); }
+function requestWithdraw(){ const a=parseInt(document.getElementById("wdAmount").value); if(!a||a<=0) return; tg.close(); window.open("https://t.me/"+BOT_USERNAME+"?start=withdraw_"+a,"_blank"); }
 
 function playCoin(){
   if(state.balance<100){ document.getElementById("gameResult").innerText="Нет средств"; return; }
