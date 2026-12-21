@@ -12,14 +12,15 @@
   --accent: #ff7a00; --green: #32d74b; --red: #ff3b30;
   --gold: #ffd60a; --purple: #a855f7; --pink: #ec4899; --blue: #3b82f6;
 }
-body.light { --bg: #f2f2f7; --card: #ffffff; --card2: #e5e5ea; --text: #111; --muted: #666; }
-body.neon { --bg: #060611; --card: #0e1030; --card2: #1a1d4a; --text: #e0e0ff; --muted: #7f7fff; --accent: #00ffea; --gold: #ff00ff; }
+body.light { --bg: #f2f2f7; --card: #ffffff; --card2: #e5e5ea; --text: #111; --muted: #666; --accent: #ff9500; }
+body.neon  { --bg: #060611; --card: #0e1030; --card2: #1a1d4a; --text: #e0e0ff; --muted: #7f7fff; --accent: #00ffea; --gold: #ff00ff; }
+body.ios   { --bg: #f2f2f7; --card: #ffffff; --card2: #f2f2f7; --text: #000; --muted: #8e8e93; --accent: #007aff; --green: #34c759; --red: #ff3b30; --gold: #ff9500; }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 12px; min-height: 100vh; transition: background .3s; }
 h1 { font-size: 17px; text-align: center; margin: 4px 0 10px; letter-spacing: 1px; }
 .tabs { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; }
-.tab { flex: 1; min-width: 72px; padding: 10px; text-align: center; border-radius: 10px; background: var(--card2); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-.tab.active { background: linear-gradient(90deg, var(--accent), #ff3b30); }
+.tab { flex: 1; min-width: 68px; padding: 10px; text-align: center; border-radius: 10px; background: var(--card2); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.tab.active { background: linear-gradient(90deg, var(--accent), #ff3b30); color: #fff; }
 .card { background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
 .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
 .balance { font-size: 24px; font-weight: 800; color: var(--gold); }
@@ -46,8 +47,9 @@ h1 { font-size: 17px; text-align: center; margin: 4px 0 10px; letter-spacing: 1p
 .reel .cell { min-width: 88px; height: 76px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
 .reel .cell img { width: 64px; height: 48px; object-fit: contain; }
 .reel-marker { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--accent); }
-input[type="number"], input[type="text"] { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333; background: var(--card2); color: var(--text); font-size: 14px; margin-bottom: 6px; }
-select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333; background: var(--card2); color: var(--text); font-size: 14px; }
+input[type="number"], input[type="text"], select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333; background: var(--card2); color: var(--text); font-size: 14px; margin-bottom: 6px; }
+.price-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #222; font-size: 14px; }
+.price-item button { padding: 8px 12px; border: none; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -62,15 +64,13 @@ select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333
   <div class="tab active" id="tabUpg" onclick="switchTab('upg')">Апгрейд</div>
   <div class="tab" id="tabCases" onclick="switchTab('cases')">Кейсы</div>
   <div class="tab" id="tabInv" onclick="switchTab('inv')">Инвентарь</div>
+  <div class="tab" id="tabPrice" onclick="switchTab('price')">Прайс</div>
   <div class="tab" id="tabWallet" onclick="switchTab('wallet')">Кошелёк</div>
   <div class="tab" id="tabSettings" onclick="switchTab('settings')">Настройки</div>
 </div>
 
 <div id="upgSection">
-  <div class="card">
-    <div class="label">Мой предмет</div>
-    <div class="items" id="myItems"></div>
-  </div>
+  <div class="card"><div class="label">Мой предмет</div><div class="items" id="myItems"></div></div>
   <div class="card">
     <div class="label">Цель апгрейда</div>
     <div class="items" id="targetItems"></div>
@@ -96,9 +96,17 @@ select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333
 </div>
 
 <div id="invSection" style="display:none;">
+  <div class="card"><div class="label">Инвентарь</div><div class="items" id="invItems"></div></div>
+</div>
+
+<div id="priceSection" style="display:none;">
   <div class="card">
-    <div class="label">Инвентарь</div>
-    <div class="items" id="invItems"></div>
+    <div class="label">Прайс подписок</div>
+    <div class="price-item"><span>1 день — 30 ₽ / 6 ⭐</span><button onclick="buyPlan('t_1', 30)">Купить</button></div>
+    <div class="price-item"><span>7 дней — 70 ₽ / 28 ⭐</span><button onclick="buyPlan('t_7', 70)">Купить</button></div>
+    <div class="price-item"><span>30 дней — 300 ₽ / 160 ⭐</span><button onclick="buyPlan('t_30', 300)">Купить</button></div>
+    <div class="price-item"><span>Навсегда — 450 ₽ / 270 ⭐</span><button onclick="buyPlan('t_0', 450)">Купить</button></div>
+    <div class="small" style="margin-top:6px;">Покупка создаёт заявку в боте. После оплаты админ подтвердит подписку.</div>
   </div>
 </div>
 
@@ -107,7 +115,7 @@ select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333
     <div class="label">Пополнение</div>
     <input type="number" id="depAmount" placeholder="Сумма в ₽" min="1" value="100">
     <button class="btn" onclick="requestDeposit()">Запросить пополнение</button>
-    <div class="small" style="margin-top:6px;">Реквизиты: <b>2200702165358842</b> (СБП). После перевода админ подтвердит заявку.</div>
+    <div class="small" style="margin-top:6px;">Реквизиты: <b>2200702165358842</b> (СБП).</div>
   </div>
   <div class="card">
     <div class="label">Вывод</div>
@@ -122,6 +130,7 @@ select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333
     <select id="themeSelect" onchange="applyTheme(this.value)">
       <option value="dark">Тёмная</option>
       <option value="light">Светлая</option>
+      <option value="ios">iPhone</option>
       <option value="neon">Неон</option>
     </select>
   </div>
@@ -144,56 +153,58 @@ const RARITY_COLORS = {
 };
 
 const ITEMS = [
-  { id: 1, name: "AK-47 Redline", price: 2500, rarity: "classified", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/ak47_redline.png" },
-  { id: 2, name: "M4A4 Howl", price: 85000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/m4a4_howl.png" },
-  { id: 3, name: "AWP Dragon Lore", price: 200000, rarity: "gold", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/awp_dragon_lore.png" },
-  { id: 4, name: "Karambit Fade", price: 150000, rarity: "gold", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/knife_karambit_fade.png" },
-  { id: 5, name: "USP-S Kill Confirmed", price: 4200, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/usp_silencer_kill_confirmed.png" },
-  { id: 6, name: "Glock-18 Fade", price: 18000, rarity: "restricted", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/glock_18_fade.png" },
-  { id: 7, name: "Butterfly Sapphire", price: 450000, rarity: "gold", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/knife_butterfly_sapphire_gem.png" },
-  { id: 8, name: "Desert Eagle Blaze", price: 12000, rarity: "classified", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/desert_eagle_blaze.png" },
-  { id: 9, name: "P90 Asiimov", price: 3800, rarity: "classified", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/p90_asiimov.png" },
-  { id: 10, name: "MP9 Starlight", price: 900, rarity: "milspec", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/mp9_starlight_protector.png" },
-  { id: 11, name: "AK-47 Fire Serpent", price: 120000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/ak47_fire_serpent.png" },
-  { id: 12, name: "M4A1-S Printstream", price: 65000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/m4a1_silencer_printstream.png" },
-  { id: 13, name: "AWP Asiimov", price: 9500, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/awp_asiimov.png" },
-  { id: 14, name: "AK-47 Vulcan", price: 15000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/ak47_vulcan.png" },
-  { id: 15, name: "Desert Eagle Printstream", price: 28000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/desert_eagle_printstream.png" },
-  { id: 16, name: "SSG 08 Blood in the Water", price: 25000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/ssg08_blood_in_the_water.png" },
-  { id: 17, name: "M4A4 Asiimov", price: 5500, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/m4a4_asiimov.png" },
-  { id: 18, name: "Glock-18 Water Elemental", price: 3200, rarity: "classified", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/glock_18_water_elemental.png" },
-  { id: 19, name: "Karambit Doppler", price: 180000, rarity: "gold", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/knife_karambit_doppler_phase_2.png" },
-  { id: 20, name: "Bayonet Ruby", price: 300000, rarity: "gold", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/knife_bayonet_ruby.png" }
+  { id: 1, name: "AK-47 Redline", price: 2500, rarity: "classified", img: "img/m4a1.svg" },
+  { id: 2, name: "M4A4 Howl", price: 85000, rarity: "covert", img: "img/m4a1.svg" },
+  { id: 3, name: "AWP Dragon Lore", price: 200000, rarity: "gold", img: "img/knife_butterfly.svg" },
+  { id: 4, name: "Karambit Fade", price: 150000, rarity: "gold", img: "img/knife_karambit.svg" },
+  { id: 5, name: "USP-S Kill Confirmed", price: 4200, rarity: "covert", img: "img/usp_silencer.svg" },
+  { id: 6, name: "Glock-18 Fade", price: 18000, rarity: "restricted", img: "img/glock.svg" },
+  { id: 7, name: "Butterfly Sapphire", price: 450000, rarity: "gold", img: "img/knife_butterfly.svg" },
+  { id: 8, name: "Desert Eagle Blaze", price: 12000, rarity: "classified", img: "img/knife_m9_bayonet.svg" },
+  { id: 9, name: "P90 Asiimov", price: 3800, rarity: "classified", img: "img/p90.svg" },
+  { id: 10, name: "MP9 Starlight", price: 900, rarity: "milspec", img: "img/mp9.svg" },
+  { id: 11, name: "AK-47 Fire Serpent", price: 120000, rarity: "covert", img: "img/m4a1.svg" },
+  { id: 12, name: "M4A1-S Printstream", price: 65000, rarity: "covert", img: "img/m4a1.svg" },
+  { id: 13, name: "AWP Asiimov", price: 9500, rarity: "covert", img: "img/knife_butterfly.svg" },
+  { id: 14, name: "AK-47 Vulcan", price: 15000, rarity: "covert", img: "img/m4a1.svg" },
+  { id: 15, name: "Desert Eagle Printstream", price: 28000, rarity: "covert", img: "img/knife_m9_bayonet.svg" },
+  { id: 16, name: "SSG 08 Blood in the Water", price: 25000, rarity: "covert", img: "img/knife_m9_bayonet.svg" },
+  { id: 17, name: "M4A4 Asiimov", price: 5500, rarity: "covert", img: "img/m4a1.svg" },
+  { id: 18, name: "Glock-18 Water Elemental", price: 3200, rarity: "classified", img: "img/glock.svg" },
+  { id: 19, name: "Karambit Doppler", price: 180000, rarity: "gold", img: "img/knife_karambit.svg" },
+  { id: 20, name: "Bayonet Ruby", price: 300000, rarity: "gold", img: "img/knife_m9_bayonet.svg" }
 ];
 
 const CASES = [
-  { id: 101, name: "Case Prime", price: 500, rarity: "milspec", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/crates/csgo_weapon_case.png" },
-  { id: 102, name: "Case Gamma", price: 1500, rarity: "restricted", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/crates/csgo_weapon_case_2.png" },
-  { id: 103, name: "Case Spectrum", price: 3000, rarity: "classified", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/crates/csgo_weapon_case_3.png" },
-  { id: 104, name: "Case Operation", price: 5000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/crates/csgo_weapon_case_operation.png" }
+  { id: 101, name: "Case Prime", price: 500, rarity: "milspec", img: "img/p90.svg" },
+  { id: 102, name: "Case Gamma", price: 1500, rarity: "restricted", img: "img/mp9.svg" },
+  { id: 103, name: "Case Spectrum", price: 3000, rarity: "classified", img: "img/glock.svg" },
+  { id: 104, name: "Case Operation", price: 5000, rarity: "covert", img: "img/m4a1.svg" }
 ];
 
-let state = JSON.parse(localStorage.getItem("upgrader_state") || "null");
+let state = JSON.parse(localStorage.getItem("upgrader_state_v2") || "null");
 if (!state) { state = { balance: 0, inventory: [10, 9], my: null, target: null, currentCase: null, history: [], theme: "dark" }; save(); }
-if (!state.history) state.history = [];
 if (!state.theme) state.theme = "dark";
 
-function save() { localStorage.setItem("upgrader_state", JSON.stringify(state)); }
+function save() { localStorage.setItem("upgrader_state_v2", JSON.stringify(state)); }
 function fmt(n) { return n.toLocaleString("ru-RU") + " ₽"; }
 
 function applyTheme(t) {
-  document.body.classList.remove("light", "neon");
+  document.body.classList.remove("light", "neon", "ios");
   if (t === "light") document.body.classList.add("light");
   if (t === "neon") document.body.classList.add("neon");
+  if (t === "ios") document.body.classList.add("ios");
   state.theme = t; save();
 }
 
 function switchTab(name) {
-  ['Upg','Cases','Inv','Wallet','Settings'].forEach(x => document.getElementById('tab'+x).classList.remove('active'));
-  document.getElementById('tab' + (name==='upg'?'Upg':name==='cases'?'Cases':name==='inv'?'Inv':name==='wallet'?'Wallet':'Settings')).classList.add('active');
+  ['Upg','Cases','Inv','Price','Wallet','Settings'].forEach(x => document.getElementById('tab'+x).classList.remove('active'));
+  const map = {upg:'Upg', cases:'Cases', inv:'Inv', price:'Price', wallet:'Wallet', settings:'Settings'};
+  document.getElementById('tab'+map[name]).classList.add('active');
   document.getElementById('upgSection').style.display = name==='upg'?'block':'none';
   document.getElementById('casesSection').style.display = name==='cases'?'block':'none';
   document.getElementById('invSection').style.display = name==='inv'?'block':'none';
+  document.getElementById('priceSection').style.display = name==='price'?'block':'none';
   document.getElementById('walletSection').style.display = name==='wallet'?'block':'none';
   document.getElementById('settingsSection').style.display = name==='settings'?'block':'none';
 }
@@ -202,7 +213,7 @@ function itemHTML(item, selected) {
   const [c1, c2] = RARITY_COLORS[item.rarity] || RARITY_COLORS.milspec;
   const bg = `background:linear-gradient(135deg,${c1},${c2})`;
   return `<div class="item ${selected ? 'selected' : ''}">
-    ${item.img ? `<img src="${item.img}" onerror="this.outerHTML='<div class=\\'fallback\\' style=\\'${bg}\\'>🔫</div>'">` : `<div class="fallback" style="${bg}">🔫</div>`}
+    ${item.img ? `<img src="${item.img}" loading="lazy" onerror="this.outerHTML='<div class=\\'fallback\\' style=\\'${bg}\\'>🔫</div>'">` : `<div class="fallback" style="${bg}">🔫</div>`}
     <div class="name">${item.name}</div>
     <div class="price">${fmt(item.price)}</div>
   </div>`;
@@ -241,7 +252,7 @@ function render() {
   CASES.forEach(c => {
     const el = document.createElement("div"); el.className = "item" + (state.currentCase === c.id ? " selected" : "");
     const [c1, c2] = RARITY_COLORS[c.rarity];
-    el.innerHTML = `<img src="${c.img}" style="background:linear-gradient(135deg,${c1},${c2})" onerror="this.style.display='none'"><div class="name">${c.name}</div><div class="price">${fmt(c.price)}</div>`;
+    el.innerHTML = `<img src="${c.img}" loading="lazy" style="background:linear-gradient(135deg,${c1},${c2})" onerror="this.style.display='none'"><div class="name">${c.name}</div><div class="price">${fmt(c.price)}</div>`;
     el.onclick = () => { state.currentCase = c.id; save(); render(); };
     caseEl.appendChild(el);
   });
@@ -303,14 +314,14 @@ document.getElementById("openCaseBtn").onclick = () => {
   const wrap = document.getElementById("reelWrap"), reel = document.getElementById("reel");
   wrap.style.display = "block";
   reel.innerHTML = "";
-  const cells = [];
-  for (let i = 0; i < 30; i++) cells.push(ITEMS[Math.floor(Math.random() * ITEMS.length)]);
-  cells[25] = prize;
-  cells.forEach(it => {
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 30; i++) {
+    const it = i === 25 ? prize : ITEMS[Math.floor(Math.random() * ITEMS.length)];
     const div = document.createElement("div"); div.className = "cell";
-    div.innerHTML = `<img src="${it.img}" onerror="this.style.display='none'">`;
-    reel.appendChild(div);
-  });
+    div.innerHTML = `<img src="${it.img}" loading="lazy" onerror="this.style.display='none'">`;
+    frag.appendChild(div);
+  }
+  reel.appendChild(frag);
   const cellW = 88;
   const offset = 25 * cellW - (wrap.clientWidth / 2 - cellW / 2);
   reel.style.transition = "none"; reel.style.transform = "translateX(0)";
@@ -327,6 +338,11 @@ document.getElementById("openCaseBtn").onclick = () => {
     save(); render();
   }, 2100);
 };
+
+function buyPlan(key, price) {
+  tg.sendData(JSON.stringify({ action: "buy_plan", plan: key, price }));
+  tg.close();
+}
 
 function requestDeposit() {
   const amount = parseInt(document.getElementById("depAmount").value);
