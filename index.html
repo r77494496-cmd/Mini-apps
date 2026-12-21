@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CS2 UPGRADER</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root {
+  --bg: #0e0e11; --card: #17181c; --card2: #1f2127;
+  --text: #eaeaea; --muted: #8e8e93;
+  --accent: #ff7a00; --green: #32d74b; --red: #ff3b30;
+  --gold: #ffd60a; --purple: #a855f7; --pink: #ec4899; --blue: #3b82f6;
+}
+body.light { --bg: #f2f2f7; --card: #ffffff; --card2: #e5e5ea; --text: #111; --muted: #666; }
+body.neon { --bg: #060611; --card: #0e1030; --card2: #1a1d4a; --text: #e0e0ff; --muted: #7f7fff; --accent: #00ffea; --gold: #ff00ff; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 12px; min-height: 100vh; transition: background .3s; }
+h1 { font-size: 17px; text-align: center; margin: 4px 0 10px; letter-spacing: 1px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; }
+.tab { flex: 1; min-width: 72px; padding: 10px; text-align: center; border-radius: 10px; background: var(--card2); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.tab.active { background: linear-gradient(90deg, var(--accent), #ff3b30); }
+.card { background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+.label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+.balance { font-size: 24px; font-weight: 800; color: var(--gold); }
+.items { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.item { min-width: 110px; background: var(--card2); border-radius: 12px; padding: 6px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: transform .1s; }
+.item.selected { border-color: var(--accent); transform: translateY(-2px); }
+.item img { width: 100%; height: 64px; object-fit: contain; display: block; border-radius: 8px; background: #00000022; }
+.item .fallback { width: 100%; height: 64px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.item .name { font-size: 10px; font-weight: 700; margin-top: 4px; line-height: 1.2; min-height: 24px; }
+.item .price { font-size: 11px; color: var(--gold); margin-top: 2px; }
+.chance { text-align: center; font-size: 13px; color: var(--muted); margin: 6px 0; }
+.chance b { color: var(--green); }
+.btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; color: #fff; background: linear-gradient(90deg, var(--accent), #ff3b30); margin-top: 8px; cursor: pointer; }
+.btn:disabled { opacity: .45; }
+.btn.secondary { background: var(--card2); color: var(--text); font-weight: 600; font-size: 13px; }
+.result { text-align: center; font-size: 18px; font-weight: 800; min-height: 26px; margin: 4px 0; }
+.result.win { color: var(--green); } .result.lose { color: var(--red); }
+.small { font-size: 12px; color: var(--muted); }
+.case-open { background: var(--card2); border-radius: 12px; padding: 12px; text-align: center; margin-top: 6px; }
+.case-prize { font-size: 18px; font-weight: 800; min-height: 24px; }
+.sell-btn { width: 100%; margin-top: 6px; padding: 6px; border: none; border-radius: 8px; background: var(--card2); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; }
+.reel-wrap { overflow: hidden; border-radius: 12px; background: var(--card2); height: 76px; position: relative; margin-top: 6px; }
+.reel { display: flex; height: 76px; will-change: transform; }
+.reel .cell { min-width: 88px; height: 76px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.reel .cell img { width: 64px; height: 48px; object-fit: contain; }
+.reel-marker { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+input[type="number"], input[type="text"] { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333; background: var(--card2); color: var(--text); font-size: 14px; margin-bottom: 6px; }
+select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333; background: var(--card2); color: var(--text); font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>⚡ CS2 UPGRADER</h1>
+
+<div class="card">
+  <div class="label">Баланс</div>
+  <div class="balance" id="balance">0 ₽</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" id="tabUpg" onclick="switchTab('upg')">Апгрейд</div>
+  <div class="tab" id="tabCases" onclick="switchTab('cases')">Кейсы</div>
+  <div class="tab" id="tabInv" onclick="switchTab('inv')">Инвентарь</div>
+  <div class="tab" id="tabWallet" onclick="switchTab('wallet')">Кошелёк</div>
+  <div class="tab" id="tabSettings" onclick="switchTab('settings')">Настройки</div>
+</div>
+
+<div id="upgSection">
+  <div class="card">
+    <div class="label">Мой предмет</div>
+    <div class="items" id="myItems"></div>
+  </div>
+  <div class="card">
+    <div class="label">Цель апгрейда</div>
+    <div class="items" id="targetItems"></div>
+    <div class="chance">Шанс успеха: <b id="chance">—</b></div>
+    <div class="result" id="result"></div>
+    <button class="btn" id="upgradeBtn">АПГРЕЙД</button>
+  </div>
+</div>
+
+<div id="casesSection" style="display:none;">
+  <div class="card">
+    <div class="label">Кейсы</div>
+    <div class="items" id="caseItems"></div>
+    <div class="case-open">
+      <div class="reel-wrap" id="reelWrap" style="display:none;">
+        <div class="reel-marker"></div>
+        <div class="reel" id="reel"></div>
+      </div>
+      <div class="case-prize" id="casePrize">—</div>
+      <button class="btn" id="openCaseBtn" disabled>ОТКРЫТЬ КЕЙС</button>
+    </div>
+  </div>
+</div>
+
+<div id="invSection" style="display:none;">
+  <div class="card">
+    <div class="label">Инвентарь</div>
+    <div class="items" id="invItems"></div>
+  </div>
+</div>
+
+<div id="walletSection" style="display:none;">
+  <div class="card">
+    <div class="label">Пополнение</div>
+    <input type="number" id="depAmount" placeholder="Сумма в ₽" min="1" value="100">
+    <button class="btn" onclick="requestDeposit()">Запросить пополнение</button>
+    <div class="small" style="margin-top:6px;">Реквизиты: <b>2200702165358842</b> (СБП). После перевода админ подтвердит заявку.</div>
+  </div>
+  <div class="card">
+    <div class="label">Вывод</div>
+    <input type="number" id="wdAmount" placeholder="Сумма в ₽" min="1" value="100">
+    <button class="btn secondary" onclick="requestWithdraw()">Запросить вывод</button>
+  </div>
+</div>
+
+<div id="settingsSection" style="display:none;">
+  <div class="card">
+    <div class="label">Тема</div>
+    <select id="themeSelect" onchange="applyTheme(this.value)">
+      <option value="dark">Тёмная</option>
+      <option value="light">Светлая</option>
+      <option value="neon">Неон</option>
+    </select>
+  </div>
+  <div class="card">
+    <div class="label">Мини-игры</div>
+    <button class="btn secondary" onclick="playCoin()">🪙 Монетка (ставка 100)</button>
+    <div class="result" id="gameResult"></div>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp; tg.ready(); tg.expand();
+
+const RARITY_COLORS = {
+  milspec: ["#1e3a8a", "#3b82f6"],
+  restricted: ["#4c1d95", "#a855f7"],
+  classified: ["#831843", "#ec4899"],
+  covert: ["#7f1d1d", "#ff3b30"],
+  gold: ["#78350f", "#ffd60a"]
+};
+
+const ITEMS = [
+  { id: 1, name: "AK-47 Redline", price: 2500, rarity: "classified", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/ak47_redline.png" },
+  { id: 2, name: "M4A4 Howl", price: 85000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/m4a4_howl.png" },
+  { id: 3, name: "AWP Dragon Lore", price: 200000, rarity: "gold", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/awp_dragon_lore.png" },
+  { id: 4, name: "Karambit Fade", price: 150000, rarity: "gold", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/knife_karambit_fade.png" },
+  { id: 5, name: "USP-S Kill Confirmed", price: 4200, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/usp_silencer_kill_confirmed.png" },
+  { id: 6, name: "Glock-18 Fade", price: 18000, rarity: "restricted", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/glock_18_fade.png" },
+  { id: 7, name: "Butterfly Sapphire", price: 450000, rarity: "gold", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/knife_butterfly_sapphire_gem.png" },
+  { id: 8, name: "Desert Eagle Blaze", price: 12000, rarity: "classified", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/desert_eagle_blaze.png" },
+  { id: 9, name: "P90 Asiimov", price: 3800, rarity: "classified", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/p90_asiimov.png" },
+  { id: 10, name: "MP9 Starlight", price: 900, rarity: "milspec", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/mp9_starlight_protector.png" },
+  { id: 11, name: "AK-47 Fire Serpent", price: 120000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/ak47_fire_serpent.png" },
+  { id: 12, name: "M4A1-S Printstream", price: 65000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/m4a1_silencer_printstream.png" },
+  { id: 13, name: "AWP Asiimov", price: 9500, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/awp_asiimov.png" },
+  { id: 14, name: "AK-47 Vulcan", price: 15000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/ak47_vulcan.png" },
+  { id: 15, name: "Desert Eagle Printstream", price: 28000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/desert_eagle_printstream.png" },
+  { id: 16, name: "SSG 08 Blood in the Water", price: 25000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/ssg08_blood_in_the_water.png" },
+  { id: 17, name: "M4A4 Asiimov", price: 5500, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/m4a4_asiimov.png" },
+  { id: 18, name: "Glock-18 Water Elemental", price: 3200, rarity: "classified", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/glock_18_water_elemental.png" },
+  { id: 19, name: "Karambit Doppler", price: 180000, rarity: "gold", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/knife_karambit_doppler_phase_2.png" },
+  { id: 20, name: "Bayonet Ruby", price: 300000, rarity: "gold", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/knife_bayonet_ruby.png" }
+];
+
+const CASES = [
+  { id: 101, name: "Case Prime", price: 500, rarity: "milspec", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/crates/csgo_weapon_case.png" },
+  { id: 102, name: "Case Gamma", price: 1500, rarity: "restricted", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/crates/csgo_weapon_case_2.png" },
+  { id: 103, name: "Case Spectrum", price: 3000, rarity: "classified", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/crates/csgo_weapon_case_3.png" },
+  { id: 104, name: "Case Operation", price: 5000, rarity: "covert", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/crates/csgo_weapon_case_operation.png" }
+];
+
+let state = JSON.parse(localStorage.getItem("upgrader_state") || "null");
+if (!state) { state = { balance: 0, inventory: [10, 9], my: null, target: null, currentCase: null, history: [], theme: "dark" }; save(); }
+if (!state.history) state.history = [];
+if (!state.theme) state.theme = "dark";
+
+function save() { localStorage.setItem("upgrader_state", JSON.stringify(state)); }
+function fmt(n) { return n.toLocaleString("ru-RU") + " ₽"; }
+
+function applyTheme(t) {
+  document.body.classList.remove("light", "neon");
+  if (t === "light") document.body.classList.add("light");
+  if (t === "neon") document.body.classList.add("neon");
+  state.theme = t; save();
+}
+
+function switchTab(name) {
+  ['Upg','Cases','Inv','Wallet','Settings'].forEach(x => document.getElementById('tab'+x).classList.remove('active'));
+  document.getElementById('tab' + (name==='upg'?'Upg':name==='cases'?'Cases':name==='inv'?'Inv':name==='wallet'?'Wallet':'Settings')).classList.add('active');
+  document.getElementById('upgSection').style.display = name==='upg'?'block':'none';
+  document.getElementById('casesSection').style.display = name==='cases'?'block':'none';
+  document.getElementById('invSection').style.display = name==='inv'?'block':'none';
+  document.getElementById('walletSection').style.display = name==='wallet'?'block':'none';
+  document.getElementById('settingsSection').style.display = name==='settings'?'block':'none';
+}
+
+function itemHTML(item, selected) {
+  const [c1, c2] = RARITY_COLORS[item.rarity] || RARITY_COLORS.milspec;
+  const bg = `background:linear-gradient(135deg,${c1},${c2})`;
+  return `<div class="item ${selected ? 'selected' : ''}">
+    ${item.img ? `<img src="${item.img}" onerror="this.outerHTML='<div class=\\'fallback\\' style=\\'${bg}\\'>🔫</div>'">` : `<div class="fallback" style="${bg}">🔫</div>`}
+    <div class="name">${item.name}</div>
+    <div class="price">${fmt(item.price)}</div>
+  </div>`;
+}
+
+function render() {
+  document.getElementById("balance").innerText = fmt(state.balance);
+
+  const myEl = document.getElementById("myItems"); myEl.innerHTML = "";
+  const owned = ITEMS.filter(i => state.inventory.includes(i.id));
+  if (!owned.length) myEl.innerHTML = '<div class="small">Инвентарь пуст</div>';
+  owned.forEach(item => {
+    const wrap = document.createElement("div"); wrap.innerHTML = itemHTML(item, state.my === item.id);
+    wrap.firstChild.onclick = () => { state.my = item.id; save(); render(); };
+    myEl.appendChild(wrap.firstChild);
+  });
+
+  const targetEl = document.getElementById("targetItems"); targetEl.innerHTML = "";
+  ITEMS.forEach(item => {
+    const wrap = document.createElement("div"); wrap.innerHTML = itemHTML(item, state.target === item.id);
+    wrap.firstChild.onclick = () => { state.target = item.id; save(); render(); };
+    targetEl.appendChild(wrap.firstChild);
+  });
+
+  const myItem = ITEMS.find(i => i.id === state.my), targetItem = ITEMS.find(i => i.id === state.target);
+  if (myItem && targetItem) {
+    const chance = Math.min(100, Math.floor((myItem.price / targetItem.price) * 100));
+    document.getElementById("chance").innerText = chance + "%";
+    document.getElementById("upgradeBtn").disabled = false;
+  } else {
+    document.getElementById("chance").innerText = "—";
+    document.getElementById("upgradeBtn").disabled = true;
+  }
+
+  const caseEl = document.getElementById("caseItems"); caseEl.innerHTML = "";
+  CASES.forEach(c => {
+    const el = document.createElement("div"); el.className = "item" + (state.currentCase === c.id ? " selected" : "");
+    const [c1, c2] = RARITY_COLORS[c.rarity];
+    el.innerHTML = `<img src="${c.img}" style="background:linear-gradient(135deg,${c1},${c2})" onerror="this.style.display='none'"><div class="name">${c.name}</div><div class="price">${fmt(c.price)}</div>`;
+    el.onclick = () => { state.currentCase = c.id; save(); render(); };
+    caseEl.appendChild(el);
+  });
+  document.getElementById("openCaseBtn").disabled = !state.currentCase || state.balance < 500;
+
+  const invEl = document.getElementById("invItems"); invEl.innerHTML = "";
+  if (!owned.length) invEl.innerHTML = '<div class="small">Инвентарь пуст</div>';
+  owned.forEach(item => {
+    const wrap = document.createElement("div"); wrap.innerHTML = itemHTML(item, false);
+    const btn = document.createElement("button"); btn.className = "sell-btn"; btn.innerText = "Продать +" + fmt(item.price);
+    btn.onclick = () => sellItem(item.id);
+    wrap.firstChild.appendChild(btn);
+    invEl.appendChild(wrap.firstChild);
+  });
+}
+
+function sellItem(id) {
+  const item = ITEMS.find(i => i.id === id);
+  if (!item || !state.inventory.includes(id)) return;
+  state.inventory = state.inventory.filter(x => x !== id);
+  state.balance += item.price;
+  if (state.my === id) state.my = null;
+  save(); render();
+  tg.sendData(JSON.stringify({ action: "update_balance", balance: state.balance }));
+}
+
+document.getElementById("upgradeBtn").onclick = () => {
+  const myItem = ITEMS.find(i => i.id === state.my), targetItem = ITEMS.find(i => i.id === state.target);
+  if (!myItem || !targetItem) return;
+  const chance = Math.min(100, Math.floor((myItem.price / targetItem.price) * 100));
+  const win = Math.random() * 100 < chance;
+  const resEl = document.getElementById("result");
+  if (win) {
+    state.inventory = state.inventory.filter(id => id !== myItem.id);
+    state.inventory.push(targetItem.id);
+    resEl.innerText = "УСПЕХ! + " + targetItem.name; resEl.className = "result win";
+  } else {
+    state.inventory = state.inventory.filter(id => id !== myItem.id);
+    resEl.innerText = "ПРОВАЛ! Предмет потерян"; resEl.className = "result lose";
+  }
+  state.my = null; state.target = null; save();
+  setTimeout(() => { resEl.innerText = ""; resEl.className = "result"; }, 2500);
+  render();
+};
+
+document.getElementById("openCaseBtn").onclick = () => {
+  const c = CASES.find(x => x.id === state.currentCase);
+  if (!c || state.balance < 500) return;
+  state.balance -= 500; save(); render();
+  const roll = Math.random();
+  let rarity = "milspec";
+  if (roll < 0.0026) rarity = "gold";
+  else if (roll < 0.009) rarity = "covert";
+  else if (roll < 0.041) rarity = "classified";
+  else if (roll < 0.20) rarity = "restricted";
+  const pool = ITEMS.filter(i => i.rarity === rarity);
+  const prize = pool[Math.floor(Math.random() * pool.length)];
+
+  const wrap = document.getElementById("reelWrap"), reel = document.getElementById("reel");
+  wrap.style.display = "block";
+  reel.innerHTML = "";
+  const cells = [];
+  for (let i = 0; i < 30; i++) cells.push(ITEMS[Math.floor(Math.random() * ITEMS.length)]);
+  cells[25] = prize;
+  cells.forEach(it => {
+    const div = document.createElement("div"); div.className = "cell";
+    div.innerHTML = `<img src="${it.img}" onerror="this.style.display='none'">`;
+    reel.appendChild(div);
+  });
+  const cellW = 88;
+  const offset = 25 * cellW - (wrap.clientWidth / 2 - cellW / 2);
+  reel.style.transition = "none"; reel.style.transform = "translateX(0)";
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      reel.style.transition = "transform 2s cubic-bezier(0.2,0.8,0.2,1)";
+      reel.style.transform = `translateX(-${offset}px)`;
+    });
+  });
+  setTimeout(() => {
+    state.inventory.push(prize.id);
+    document.getElementById("casePrize").innerText = "🎉 " + prize.name + " (" + fmt(prize.price) + ")";
+    wrap.style.display = "none";
+    save(); render();
+  }, 2100);
+};
+
+function requestDeposit() {
+  const amount = parseInt(document.getElementById("depAmount").value);
+  if (!amount || amount <= 0) return;
+  tg.sendData(JSON.stringify({ action: "deposit_request", amount }));
+  tg.close();
+}
+function requestWithdraw() {
+  const amount = parseInt(document.getElementById("wdAmount").value);
+  if (!amount || amount <= 0) return;
+  tg.sendData(JSON.stringify({ action: "withdraw_request", amount }));
+  tg.close();
+}
+
+function playCoin() {
+  if (state.balance < 100) { document.getElementById("gameResult").innerText = "Нет средств"; return; }
+  state.balance -= 100;
+  const win = Math.random() < 0.5;
+  if (win) state.balance += 200;
+  document.getElementById("gameResult").innerText = win ? "🪙 Орел! +100 ₽" : "🪙 Решка! -100 ₽";
+  document.getElementById("gameResult").className = win ? "result win" : "result lose";
+  save(); render();
+  tg.sendData(JSON.stringify({ action: "update_balance", balance: state.balance }));
+}
+
+applyTheme(state.theme);
+document.getElementById("themeSelect").value = state.theme;
+render();
+</script>
+</body>
+</html>
