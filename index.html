@@ -172,9 +172,43 @@ body.light .progress{background:rgba(0,0,0,.08)}
 @keyframes winPulse{0%{box-shadow:0 0 0 rgba(48,209,88,.6)}50%{box-shadow:0 0 0 16px rgba(48,209,88,0)}100%{box-shadow:0 8px 24px rgba(48,209,88,.25)}}
 .game-card.lose{animation:loseShake .5s ease}
 @keyframes loseShake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-#gameResult{min-height:22px;transition:color .25s ease,transform .25s ease}
-#gameResult.win{color:var(--green);transform:scale(1.03)}
-#gameResult.lose{color:var(--red);transform:scale(.98)}
+
+/* Отдельный экран игры */
+.game-screen{
+  position:fixed;inset:0;z-index:80;
+  background:var(--bg);
+  padding:16px;padding-bottom:96px;
+  overflow-y:auto;
+  display:none;
+}
+.game-screen.open{display:block;animation:screenIn .25s ease}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.game-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.game-back{
+  padding:10px 14px;border-radius:12px;border:1px solid var(--hairline);
+  background:var(--card-2);color:var(--text);font-weight:600;
+}
+.game-title{font-size:20px;font-weight:800}
+.game-stage{
+  background:var(--card);border:1px solid var(--hairline);
+  border-radius:20px;padding:20px;margin-bottom:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:180px;text-align:center;
+}
+.game-big{font-size:54px;line-height:1;margin-bottom:10px}
+.game-big.spin{animation:spin .6s linear}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.game-reels{display:flex;gap:10px;font-size:44px}
+.game-reel{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 16px}
+.game-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.game-option{
+  padding:12px;border-radius:12px;border:1px solid var(--hairline);
+  background:var(--card-2);color:var(--text);font-weight:700;
+}
+.game-option.active{background:linear-gradient(90deg,#ff5722,#ff3d00);color:#fff;border-color:transparent}
+.game-result{font-size:18px;font-weight:800;margin-top:12px}
+.game-result.win{color:var(--green)}
+.game-result.lose{color:var(--red)}
 </style>
 </head>
 <body>
@@ -195,15 +229,8 @@ body.light .progress{background:rgba(0,0,0,.08)}
 <!-- ГЛАВНАЯ -->
 <div id="tab-main" class="tab-content active">
   <div class="card">
-    <div class="card-title">Апгрейдер</div>
-    <button class="btn-orange" onclick="startUpgrade()">⚡ Апгрейдер</button>
-  </div>
-
-  <div class="card">
     <div class="card-title">Игры (105)</div>
-    <div class="field"><label>Ставка (₽)</label><input id="gameBet" type="number" placeholder="10"></div>
     <div id="gamesGrid" class="games-grid"></div>
-    <div id="gameResult" class="muted" style="margin-top:12px"></div>
   </div>
 
   <div class="card">
@@ -364,6 +391,23 @@ body.light .progress{background:rgba(0,0,0,.08)}
   </div>
 </div>
 
+<!-- ЭКРАН ИГРЫ -->
+<div id="gameScreen" class="game-screen">
+  <div class="game-header">
+    <button class="game-back" onclick="closeGameScreen()">⬅ Назад</button>
+    <div class="game-title" id="gameTitle">Игра</div>
+  </div>
+
+  <div class="game-stage" id="gameStage"></div>
+
+  <div class="card">
+    <div class="card-title">Ставка</div>
+    <div class="field"><label>Сумма (₽)</label><input id="gameBet" type="number" placeholder="10"></div>
+    <button class="btn-orange" onclick="playCurrentGame()">🎮 Играть</button>
+    <div id="gameResult" class="game-result"></div>
+  </div>
+</div>
+
 <!-- SHEET ОПТИМИЗАЦИИ -->
 <div class="sheet" id="optSheet">
   <div class="sheet-card">
@@ -455,6 +499,25 @@ const GAME_ICONS = {
   blackjack:"🃏", poker:"♠️", keno:"🔢", bingo:"🎱", lotto:"🎫",
   scratch:"🎟️", plinko:"🔻", mines:"💣", limbo:"🚀"
 };
+
+const GAME_INFO = {
+  coin:{name:"Монетка", desc:"Орёл или решка. Угадал — x2.", options:["Орёл","Решка"]},
+  dice:{name:"Кубик", desc:"Бросаем кубик. 4–6 — победа x2."},
+  roulette:{name:"Рулетка", desc:"Красное или чёрное — x2. Зеро — проигрыш.", options:["Красное","Чёрное"]},
+  wheel:{name:"Колесо", desc:"Случайный сектор x1/x2/x3/x5/x10."},
+  slots:{name:"Слоты", desc:"Три одинаковых: 🍒/🍋/🔔 x3, 💎 x5, 7️⃣ x10."},
+  crash:{name:"Краш", desc:"Краш-множитель 1.0–15.0. Кэшаут зависит от индекса."},
+  blackjack:{name:"Блэкджек", desc:"Ты против дилера. Ближе к 21 — победа x2."},
+  poker:{name:"Покер", desc:"Комбинация: стрит/флеш/фулл-хаус/каре x3, сет/две пары x2."},
+  keno:{name:"Кено", desc:"3+ попаданий — выигрыш xhit."},
+  bingo:{name:"Бинго", desc:"Число кратно 7 — x5."},
+  lotto:{name:"Лото", desc:"42 — x10, кратно 10 — x2."},
+  scratch:{name:"Скретч", desc:"Приз x0/x1/x2/x5/x10."},
+  plinko:{name:"Плинко", desc:"9 слотов с множителями x0.5–x5."},
+  mines:{name:"Мины", desc:"65% безопасно — x2, иначе мина."},
+  limbo:{name:"Лимбо", desc:"Ролл ≥ цели — выигрыш xцель."}
+};
+
 function gameBase(name){ return name.replace(/[0-9]+$/,""); }
 
 async function loadGames(){
@@ -467,33 +530,112 @@ async function loadGames(){
     btn.className = "game-card";
     btn.style.animationDelay = (i * 12) + "ms";
     btn.innerHTML = `<span class="glow"></span><span class="ico">${GAME_ICONS[base] || "🎮"}</span><span class="name">${g}</span>`;
-    btn.onclick = () => playGame2(g, btn);
+    btn.onclick = () => openGameScreen(g);
     grid.appendChild(btn);
   });
 }
 
-async function playGame2(game, btn){
+let CURRENT_GAME = null;
+let CURRENT_OPTION = null;
+
+function openGameScreen(game){
+  CURRENT_GAME = game;
+  CURRENT_OPTION = null;
+  const base = gameBase(game);
+  const info = GAME_INFO[base] || {name:game, desc:"Мини-игра."};
+  document.getElementById("gameTitle").textContent = info.name + " · " + game;
+  document.getElementById("gameResult").textContent = "";
+  document.getElementById("gameResult").className = "game-result";
+
+  const stage = document.getElementById("gameStage");
+  stage.innerHTML = "";
+
+  if (base === "coin"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">🪙</div><div class="muted">${info.desc}</div>`;
+    renderOptions(info.options, stage);
+  } else if (base === "dice"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">🎲</div><div class="muted">${info.desc}</div>`;
+  } else if (base === "roulette"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">🎡</div><div class="muted">${info.desc}</div>`;
+    renderOptions(info.options, stage);
+  } else if (base === "wheel"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">🎯</div><div class="muted">${info.desc}</div>`;
+  } else if (base === "slots"){
+    stage.innerHTML = `<div class="game-reels"><div class="game-reel">🍒</div><div class="game-reel">🍋</div><div class="game-reel">💎</div></div><div class="muted" style="margin-top:10px">${info.desc}</div>`;
+  } else if (base === "crash"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">📈</div><div class="muted">${info.desc}</div>`;
+  } else if (base === "blackjack"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">🃏</div><div class="muted">${info.desc}</div>`;
+  } else if (base === "poker"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">♠️</div><div class="muted">${info.desc}</div>`;
+  } else if (base === "keno"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">🔢</div><div class="muted">${info.desc}</div>`;
+  } else if (base === "bingo"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">🎱</div><div class="muted">${info.desc}</div>`;
+  } else if (base === "lotto"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">🎫</div><div class="muted">${info.desc}</div>`;
+  } else if (base === "scratch"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">🎟️</div><div class="muted">${info.desc}</div>`;
+  } else if (base === "plinko"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">🔻</div><div class="muted">${info.desc}</div>`;
+  } else if (base === "mines"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">💣</div><div class="muted">${info.desc}</div>`;
+  } else if (base === "limbo"){
+    stage.innerHTML = `<div class="game-big" id="stageIcon">🚀</div><div class="muted">${info.desc}</div>`;
+  } else {
+    stage.innerHTML = `<div class="game-big">🎮</div><div class="muted">${info.desc}</div>`;
+  }
+
+  document.getElementById("gameScreen").classList.add("open");
+  haptic();
+}
+
+function renderOptions(options, container){
+  const wrap = document.createElement("div");
+  wrap.className = "game-options";
+  options.forEach((opt, idx) => {
+    const b = document.createElement("button");
+    b.className = "game-option" + (idx === 0 ? " active" : "");
+    b.textContent = opt;
+    b.onclick = () => {
+      wrap.querySelectorAll(".game-option").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      CURRENT_OPTION = opt;
+    };
+    wrap.appendChild(b);
+  });
+  container.appendChild(wrap);
+  CURRENT_OPTION = options[0];
+}
+
+function closeGameScreen(){
+  document.getElementById("gameScreen").classList.remove("open");
+  CURRENT_GAME = null;
+  CURRENT_OPTION = null;
+}
+
+async function playCurrentGame(){
+  if (!CURRENT_GAME) return;
   const bet = parseInt(document.getElementById("gameBet").value);
   if (!bet || bet <= 0) return alert("Введи ставку");
   const userId = tg.initDataUnsafe.user.id;
+
+  const icon = document.getElementById("stageIcon");
+  if (icon){ icon.classList.remove("spin"); void icon.offsetWidth; icon.classList.add("spin"); }
+
   const data = await api("/api/game/play2", {
     method:"POST", headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({initData:tg.initData, game, bet, user_id:userId})
+    body:JSON.stringify({initData:tg.initData, game:CURRENT_GAME, bet, user_id:userId})
   });
   const box = document.getElementById("gameResult");
   if (data.ok){
     const win = data.win > 0;
-    box.className = win ? "win" : "lose";
-    box.innerHTML = `<b>${game}</b> · ${data.result} · ${win ? "✅ +" + data.win : "❌ 0"} ₽`;
-    if (btn){
-      btn.classList.remove("win","lose");
-      void btn.offsetWidth;
-      btn.classList.add(win ? "win" : "lose");
-    }
+    box.className = "game-result " + (win ? "win" : "lose");
+    box.innerHTML = `${data.result} · ${win ? "✅ +" + data.win : "❌ 0"} ₽`;
     haptic(win ? "medium" : "light");
     loadBalance();
   } else {
-    box.className = "lose";
+    box.className = "game-result lose";
     box.textContent = "Ошибка: " + data.error;
   }
 }
@@ -707,11 +849,6 @@ async function sendBroadcast(){
   if (!text) return alert("Введи текст");
   const data = await api("/api/admin/broadcast", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, text}) });
   if (data.ok) alert("Рассылка поставлена в очередь"); else alert("Ошибка: " + data.error);
-}
-
-function startUpgrade(){
-  tg.sendData(JSON.stringify({action:"upgrade"}));
-  alert("Апгрейдер запущен. Проверь чат с ботом.");
 }
 
 function openOptimize(){
