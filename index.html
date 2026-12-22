@@ -21,6 +21,45 @@
   --hairline:rgba(255,255,255,.08);
   --shadow:0 12px 40px rgba(0,0,0,.55);
 }
+body.light{
+  --bg:#f2f2f7;
+  --card:rgba(255,255,255,.78);
+  --card-2:rgba(255,255,255,.6);
+  --text:#1c1c1e;
+  --muted:#6c6c70;
+  --hairline:rgba(0,0,0,.08);
+  --shadow:0 12px 40px rgba(0,0,0,.12);
+}
+body.no-glass{
+  --card:#1c1c20;
+  --card-2:#2c2c32;
+  --blur:0px;
+  background:#050507 !important;
+}
+body.light.no-glass{ --card:#fff; --card-2:#f2f2f7; background:#f2f2f7 !important; }
+
+/* === 20 ТЕМ === */
+body.theme-default{ --bg:#050507; --card:rgba(28,28,32,.72); --card-2:rgba(44,44,50,.6); --text:#f5f5f7; --muted:#98989f; --hairline:rgba(255,255,255,.08); --orange:#ff5722; --yellow:#ffc107; --green:#30d158; --red:#ff453a; }
+body.theme-midnight{ --bg:#020617; --card:rgba(15,23,42,.75); --card-2:rgba(30,41,59,.6); --text:#e2e8f0; --muted:#94a3b8; --hairline:rgba(148,163,184,.12); --orange:#38bdf8; --yellow:#facc15; --green:#4ade80; --red:#f87171; }
+body.theme-ocean{ --bg:#031b2e; --card:rgba(7,45,70,.72); --card-2:rgba(14,74,110,.6); --text:#e0f2fe; --muted:#7dd3fc; --hairline:rgba(125,211,252,.12); --orange:#06b6d4; --yellow:#fde047; --green:#34d399; --red:#fb7185; }
+body.theme-forest{ --bg:#052e16; --card:rgba(20,83,45,.72); --card-2:rgba(22,101,52,.6); --text:#dcfce7; --muted:#86efac; --hairline:rgba(134,239,172,.12); --orange:#22c55e; --yellow:#facc15; --green:#4ade80; --red:#f87171; }
+body.theme-sunset{ --bg:#1a0b12; --card:rgba(60,20,40,.72); --card-2:rgba(90,30,60,.6); --text:#ffe4e6; --muted:#fda4af; --hairline:rgba(253,164,175,.12); --orange:#f43f5e; --yellow:#fbbf24; --green:#34d399; --red:#fb7185; }
+body.theme-lavender{ --bg:#1e1b4b; --card:rgba(49,46,129,.72); --card-2:rgba(67,56,202,.6); --text:#e0e7ff; --muted:#a5b4fc; --hairline:rgba(165,180,252,.12); --orange:#818cf8; --yellow:#fde047; --green:#4ade80; --red:#fb7185; }
+body.theme-crimson{ --bg:#1c0505; --card:rgba(60,10,10,.72); --card-2:rgba(90,15,15,.6); --text:#fee2e2; --muted:#fca5a5; --hairline:rgba(252,165,165,.12); --orange:#ef4444; --yellow:#fbbf24; --green:#34d399; --red:#f87171; }
+body.theme-amber{ --bg:#1c1200; --card:rgba(60,40,0,.72); --card-2:rgba(90,60,0,.6); --text:#fef3c7; --muted:#fcd34d; --hairline:rgba(252,211,77,.12); --orange:#f59e0b; --yellow:#fde047; --green:#4ade80; --red:#fb7185; }
+body.theme-cyber{ --bg:#0a0a0a; --card:rgba(20,20,30,.75); --card-2:rgba(30,30,50,.6); --text:#f0f0ff; --muted:#a0a0ff; --hairline:rgba(160,160,255,.12); --orange:#00f5ff; --yellow:#faff00; --green:#00ff9d; --red:#ff007f; }
+body.theme-neon{ --bg:#050505; --card:rgba(25,10,40,.75); --card-2:rgba(40,15,70,.6); --text:#f5e6ff; --muted:#c084fc; --hairline:rgba(192,132,252,.12); --orange:#a855f7; --yellow:#facc15; --green:#4ade80; --red:#fb7185; }
+body.theme-pink{ --bg:#1a0510; --card:rgba(60,10,40,.72); --card-2:rgba(90,20,60,.6); --text:#fce7f3; --muted:#f9a8d4; --hairline:rgba(249,168,212,.12); --orange:#ec4899; --yellow:#fde047; --green:#34d399; --red:#fb7185; }
+body.theme-mint{ --bg:#021a14; --card:rgba(6,60,50,.72); --card-2:rgba(10,90,75,.6); --text:#d1fae5; --muted:#6ee7b7; --hairline:rgba(110,231,183,.12); --orange:#10b981; --yellow:#fde047; --green:#4ade80; --red:#fb7185; }
+body.theme-coffee{ --bg:#1c140e; --card:rgba(60,40,25,.72); --card-2:rgba(90,60,35,.6); --text:#f5e6d3; --muted:#c8a27a; --hairline:rgba(200,162,122,.12); --orange:#b45309; --yellow:#fbbf24; --green:#34d399; --red:#fb7185; }
+body.theme-steel{ --bg:#0f1115; --card:rgba(30,34,42,.75); --card-2:rgba(50,56,68,.6); --text:#e5e7eb; --muted:#9ca3af; --hairline:rgba(156,163,175,.12); --orange:#64748b; --yellow:#fbbf24; --green:#4ade80; --red:#fb7185; }
+body.theme-blood{ --bg:#120000; --card:rgba(50,0,0,.75); --card-2:rgba(80,0,0,.6); --text:#ffd6d6; --muted:#ff8080; --hairline:rgba(255,128,128,.12); --orange:#dc2626; --yellow:#fbbf24; --green:#34d399; --red:#ef4444; }
+body.theme-sakura{ --bg:#1a0f14; --card:rgba(70,35,50,.72); --card-2:rgba(100,50,70,.6); --text:#ffe4f0; --muted:#f9a8c8; --hairline:rgba(249,168,200,.12); --orange:#f472b6; --yellow:#fde047; --green:#34d399; --red:#fb7185; }
+body.theme-gold{ --bg:#1a1500; --card:rgba(60,50,0,.72); --card-2:rgba(90,75,0,.6); --text:#fef9c3; --muted:#facc15; --hairline:rgba(250,204,21,.12); --orange:#eab308; --yellow:#fde047; --green:#4ade80; --red:#fb7185; }
+body.theme-arctic{ --bg:#0a1622; --card:rgba(20,40,60,.72); --card-2:rgba(30,60,90,.6); --text:#e0f2fe; --muted:#93c5fd; --hairline:rgba(147,197,253,.12); --orange:#60a5fa; --yellow:#fde047; --green:#34d399; --red:#fb7185; }
+body.theme-volcano{ --bg:#1a0a05; --card:rgba(70,25,10,.72); --card-2:rgba(100,35,15,.6); --text:#ffedd5; --muted:#fdba74; --hairline:rgba(253,186,116,.12); --orange:#f97316; --yellow:#fbbf24; --green:#34d399; --red:#fb7185; }
+body.theme-stars{ --bg:#03001c; --card:rgba(20,10,60,.75); --card-2:rgba(35,15,90,.6); --text:#e0e7ff; --muted:#a5b4fc; --hairline:rgba(165,180,252,.12); --orange:#6366f1; --yellow:#fde047; --green:#4ade80; --red:#fb7185; }
+
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
 body{
@@ -32,6 +71,7 @@ body{
   color:var(--text);
   padding:16px;
   padding-bottom:96px;
+  transition:background .35s ease,color .35s ease;
   -webkit-font-smoothing:antialiased;
 }
 .card{
@@ -43,20 +83,11 @@ body{
   padding:16px;
   margin-bottom:12px;
   box-shadow:var(--shadow);
+  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
 }
-.card-title{
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1.2px;
-  color:var(--muted);
-  margin-bottom:12px;
-  text-transform:uppercase;
-}
+.card-title{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--muted);margin-bottom:12px;text-transform:uppercase}
 .balance{font-size:34px;font-weight:800;color:var(--yellow);letter-spacing:-.5px}
-.tabs{
-  display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;
-  padding-bottom:2px;scrollbar-width:none;
-}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{
   padding:10px 16px;border-radius:14px;background:var(--card-2);
@@ -65,11 +96,7 @@ body{
   transition:transform .15s ease,background .2s ease;
 }
 .tab:active{transform:scale(.96)}
-.tab.active{
-  background:linear-gradient(90deg,#ff5722,#ff3d00);
-  border-color:transparent;
-  box-shadow:0 8px 24px rgba(255,87,34,.35);
-}
+.tab.active{background:linear-gradient(90deg,#ff5722,#ff3d00);border-color:transparent;box-shadow:0 8px 24px rgba(255,87,34,.35)}
 .btn-orange{
   width:100%;padding:14px;border:none;border-radius:14px;
   background:linear-gradient(90deg,#ff5722,#ff3d00);
@@ -78,104 +105,76 @@ body{
   transition:transform .12s ease,filter .2s ease;
 }
 .btn-orange:active{transform:scale(.97);filter:brightness(1.1)}
-.btn-ghost{
-  width:100%;padding:14px;border-radius:14px;margin-top:8px;
-  background:rgba(255,255,255,.06);border:1px solid var(--hairline);
-  color:var(--text);font-weight:600;
-}
 .field{margin-bottom:10px}
 .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
 .field input,.field select{
   width:100%;padding:13px;border-radius:14px;
   border:1px solid var(--hairline);
   background:rgba(255,255,255,.05);
-  color:#fff;font-size:15px;outline:none;
-  transition:border .2s ease,background .2s ease;
+  color:var(--text);font-size:15px;outline:none;
 }
-.field input:focus,.field select:focus{
-  border-color:rgba(255,87,34,.6);
-  background:rgba(255,255,255,.08);
-}
+body.light .field input, body.light .field select{background:rgba(0,0,0,.04)}
 .muted{color:var(--muted);font-size:13px}
 .request-row{
   display:flex;justify-content:space-between;align-items:center;
   padding:12px;background:rgba(255,255,255,.04);
-  border:1px solid var(--hairline);
-  border-radius:16px;margin-bottom:8px;
+  border:1px solid var(--hairline);border-radius:16px;margin-bottom:8px;
 }
+body.light .request-row{background:rgba(0,0,0,.03)}
 .req-actions{display:flex;gap:6px}
-.btn-approve{
-  background:var(--green);border:none;border-radius:10px;
-  padding:8px 12px;color:#fff;font-weight:700;
-}
-.btn-reject{
-  background:var(--red);border:none;border-radius:10px;
-  padding:8px 12px;color:#fff;font-weight:700;
-}
+.btn-approve{background:var(--green);border:none;border-radius:10px;padding:8px 12px;color:#fff;font-weight:700}
+.btn-reject{background:var(--red);border:none;border-radius:10px;padding:8px 12px;color:#fff;font-weight:700}
 .tab-content{display:none}
 .tab-content.active{display:block;animation:fade .18s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-
-/* iOS 27 style switch */
-.ios-list{
-  border-radius:18px;overflow:hidden;
-  background:rgba(255,255,255,.04);
-  border:1px solid var(--hairline);
-}
-.ios-row{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 16px;border-bottom:1px solid var(--hairline);
-  font-size:15px;
-}
+.ios-list{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid var(--hairline)}
+body.light .ios-list{background:rgba(0,0,0,.03)}
+.ios-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--hairline);font-size:15px}
 .ios-row:last-child{border-bottom:none}
 .ios-row .left{display:flex;align-items:center;gap:12px}
-.ios-icon{
-  width:30px;height:30px;border-radius:9px;
-  display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,#ff5722,#ff3d00);
-  font-size:15px;
-}
-.switch{
-  position:relative;width:50px;height:30px;border-radius:30px;
-  background:rgba(120,120,128,.32);transition:background .25s ease;
-}
+.ios-icon{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff5722,#ff3d00);font-size:15px}
+.switch{position:relative;width:50px;height:30px;border-radius:30px;background:rgba(120,120,128,.32);transition:background .25s ease}
 .switch.on{background:var(--green)}
-.switch::after{
-  content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;
-  border-radius:50%;background:#fff;transition:transform .25s ease;
-  box-shadow:0 2px 6px rgba(0,0,0,.35);
-}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s ease;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .switch.on::after{transform:translateX(20px)}
-
-/* iOS 27 glass sheet for optimization */
-.sheet{
-  position:fixed;inset:0;background:rgba(0,0,0,.55);
-  display:none;align-items:flex-end;z-index:99;
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:99;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .sheet.open{display:flex}
-.sheet-card{
-  width:100%;background:rgba(30,30,34,.92);
-  -webkit-backdrop-filter:blur(30px) saturate(180%);
-  backdrop-filter:blur(30px) saturate(180%);
-  border-top-left-radius:28px;border-top-right-radius:28px;
-  padding:20px;border-top:1px solid var(--hairline);
-  animation:up .25s ease;
-}
+.sheet-card{width:100%;background:rgba(30,30,34,.92);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-top-left-radius:28px;border-top-right-radius:28px;padding:20px;border-top:1px solid var(--hairline);animation:up .25s ease}
+body.light .sheet-card{background:rgba(255,255,255,.95);color:#1c1c1e}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
-.sheet-handle{
-  width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.25);
-  margin:0 auto 16px;
+.sheet-handle{width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.25);margin:0 auto 16px}
+.progress{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:14px}
+body.light .progress{background:rgba(0,0,0,.08)}
+.progress-bar{height:100%;width:0%;border-radius:8px;background:linear-gradient(90deg,#ff5722,#ff3d00);transition:width .3s ease}
+
+/* Сетка игр */
+.games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.game-card{
+  position:relative;border:none;border-radius:16px;padding:14px 12px;
+  color:#fff;font-weight:700;font-size:13px;text-align:left;
+  cursor:pointer;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,87,34,.85),rgba(255,61,0,.85));
+  box-shadow:0 8px 24px rgba(255,87,34,.22);
+  transition:transform .18s ease,box-shadow .25s ease,filter .2s ease;
+  animation:gameIn .35s ease both;
 }
-.progress{
-  height:8px;border-radius:8px;background:rgba(255,255,255,.08);
-  overflow:hidden;margin-top:14px;
-}
-.progress-bar{
-  height:100%;width:0%;border-radius:8px;
-  background:linear-gradient(90deg,#ff5722,#ff3d00);
-  transition:width .3s ease;
-}
+.game-card:nth-child(3n){background:linear-gradient(135deg,#5e5ce6,#3634a3);box-shadow:0 8px 24px rgba(94,92,230,.25)}
+.game-card:nth-child(3n+1){background:linear-gradient(135deg,#ff9f0a,#ff6b00);box-shadow:0 8px 24px rgba(255,159,10,.25)}
+.game-card:nth-child(3n+2){background:linear-gradient(135deg,#30d158,#1f9d45);box-shadow:0 8px 24px rgba(48,209,88,.25)}
+.game-card:active{transform:scale(.95);filter:brightness(1.15)}
+.game-card .ico{font-size:22px;display:block;margin-bottom:6px;transition:transform .25s ease}
+.game-card:active .ico{transform:scale(1.25) rotate(-8deg)}
+.game-card .name{display:block;font-size:12px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-card .glow{position:absolute;inset:-40%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 60%);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.game-card:active .glow{opacity:1}
+@keyframes gameIn{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:none}}
+.game-card.win{animation:winPulse .7s ease}
+@keyframes winPulse{0%{box-shadow:0 0 0 rgba(48,209,88,.6)}50%{box-shadow:0 0 0 16px rgba(48,209,88,0)}100%{box-shadow:0 8px 24px rgba(48,209,88,.25)}}
+.game-card.lose{animation:loseShake .5s ease}
+@keyframes loseShake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+#gameResult{min-height:22px;transition:color .25s ease,transform .25s ease}
+#gameResult.win{color:var(--green);transform:scale(1.03)}
+#gameResult.lose{color:var(--red);transform:scale(.98)}
 </style>
 </head>
 <body>
@@ -197,18 +196,42 @@ body{
 <div id="tab-main" class="tab-content active">
   <div class="card">
     <div class="card-title">Апгрейдер</div>
-    <button class="btn-orange">⚡ Апгрейдер</button>
+    <button class="btn-orange" onclick="startUpgrade()">⚡ Апгрейдер</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Игры (105)</div>
+    <div class="field"><label>Ставка (₽)</label><input id="gameBet" type="number" placeholder="10"></div>
+    <div id="gamesGrid" class="games-grid"></div>
+    <div id="gameResult" class="muted" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">PvP дуэли</div>
+    <div class="field"><label>Ставка (₽)</label><input id="pvpBet" type="number" placeholder="10"></div>
+    <div class="field"><label>Выбери соперника</label><select id="pvpOpponent"></select></div>
+    <button class="btn-orange" onclick="loadOpponents()">🔄 Обновить соперников</button>
+    <button class="btn-orange" onclick="pvpChallenge()">⚔️ Вызвать на дуэль</button>
+    <div style="margin-top:16px">
+      <div class="card-title">Входящие вызовы</div>
+      <button class="btn-orange" onclick="loadChallenges()">📩 Обновить вызовы</button>
+      <div id="challengesList" style="margin-top:12px"></div>
+    </div>
   </div>
 </div>
 
 <!-- ПРАЙС -->
 <div id="tab-price" class="tab-content">
   <div class="card">
-    <div class="card-title">Тарифы</div>
-    <button class="btn-orange" onclick="buyPlan('t_1')">1 день — 30 ₽</button>
-    <button class="btn-orange" onclick="buyPlan('t_7')">7 дней — 70 ₽</button>
-    <button class="btn-orange" onclick="buyPlan('t_30')">30 дней — 300 ₽</button>
-    <button class="btn-orange" onclick="buyPlan('t_0')">Навсегда — 450 ₽</button>
+    <div class="card-title">Текущая подписка</div>
+    <div id="subStatus" class="muted">Загрузка...</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Купить / продлить</div>
+    <button class="btn-orange" onclick="renewSub(1, 30)">+1 день — 30 ₽</button>
+    <button class="btn-orange" onclick="renewSub(7, 70)">+7 дней — 70 ₽</button>
+    <button class="btn-orange" onclick="renewSub(30, 300)">+30 дней — 300 ₽</button>
+    <button class="btn-orange" onclick="renewSub(0, 450)">Навсегда — 450 ₽</button>
   </div>
 </div>
 
@@ -216,44 +239,30 @@ body{
 <div id="tab-wallet" class="tab-content">
   <div class="card">
     <div class="card-title">Пополнить</div>
-    <div class="field">
-      <label>Сумма</label>
-      <input id="depositAmount" type="number" placeholder="100">
-    </div>
+    <div class="field"><label>Сумма</label><input id="depositAmount" type="number" placeholder="100"></div>
     <button class="btn-orange" onclick="deposit()">Пополнить</button>
   </div>
   <div class="card">
     <div class="card-title">Вывести</div>
-    <div class="field">
-      <label>Сумма</label>
-      <input id="withdrawAmount" type="number" placeholder="100">
-    </div>
+    <div class="field"><label>Сумма</label><input id="withdrawAmount" type="number" placeholder="100"></div>
     <button class="btn-orange" onclick="withdraw()">Вывести</button>
   </div>
 </div>
 
-<!-- НАСТРОЙКИ (iOS 27 style) -->
+<!-- НАСТРОЙКИ -->
 <div id="tab-settings" class="tab-content">
   <div class="card">
     <div class="card-title">Профиль</div>
-    <div class="field">
-      <label>ID пользователя</label>
-      <input id="setUserId" type="number" placeholder="Введите ID">
-    </div>
+    <div class="field"><label>ID пользователя</label><input id="setUserId" type="number" placeholder="Введите ID"></div>
     <button class="btn-orange" onclick="loadUserSettings()">Загрузить</button>
   </div>
-
   <div class="card">
     <div class="card-title">Данные пользователя</div>
     <div id="userSettingsInfo" class="muted">Введите ID и нажмите «Загрузить»</div>
   </div>
-
   <div class="card">
     <div class="card-title">Изменить username</div>
-    <div class="field">
-      <label>Новый username</label>
-      <input id="setUsername" type="text" placeholder="@username">
-    </div>
+    <div class="field"><label>Новый username</label><input id="setUsername" type="text" placeholder="@username"></div>
     <button class="btn-orange" onclick="saveUsername()">Сохранить</button>
   </div>
 
@@ -262,30 +271,51 @@ body{
     <div class="ios-list">
       <div class="ios-row">
         <div class="left"><div class="ios-icon">✨</div><span>Стеклянный интерфейс</span></div>
-        <div class="switch on" onclick="toggleSwitch(this)"></div>
+        <div class="switch on" data-key="glass" onclick="toggleSwitch(this)"></div>
       </div>
       <div class="ios-row">
         <div class="left"><div class="ios-icon">🌙</div><span>Тёмная тема</span></div>
-        <div class="switch on" onclick="toggleSwitch(this)"></div>
+        <div class="switch on" data-key="dark" onclick="toggleSwitch(this)"></div>
       </div>
       <div class="ios-row">
         <div class="left"><div class="ios-icon">📳</div><span>Тактильный отклик</span></div>
-        <div class="switch on" onclick="toggleSwitch(this)"></div>
+        <div class="switch on" data-key="haptic" onclick="toggleSwitch(this)"></div>
       </div>
       <div class="ios-row">
         <div class="left"><div class="ios-icon">🔔</div><span>Уведомления</span></div>
-        <div class="switch" onclick="toggleSwitch(this)"></div>
+        <div class="switch" data-key="notif" onclick="toggleSwitch(this)"></div>
       </div>
       <div class="ios-row">
-        <div class="left"><div class="ios-icon">⚡</div><span>Авто-оптимизация</span></div>
-        <div class="switch" onclick="toggleSwitch(this)"></div>
+        <div class="left"><div class="ios-icon">🎨</div><span>Тема</span></div>
+        <select id="themeSelect" onchange="applyTheme(this.value)" style="padding:8px;border-radius:10px;border:1px solid var(--hairline);background:var(--card-2);color:var(--text);font-size:14px">
+          <option value="default">Default</option>
+          <option value="midnight">Midnight</option>
+          <option value="ocean">Ocean</option>
+          <option value="forest">Forest</option>
+          <option value="sunset">Sunset</option>
+          <option value="lavender">Lavender</option>
+          <option value="crimson">Crimson</option>
+          <option value="amber">Amber</option>
+          <option value="cyber">Cyber</option>
+          <option value="neon">Neon</option>
+          <option value="pink">Pink</option>
+          <option value="mint">Mint</option>
+          <option value="coffee">Coffee</option>
+          <option value="steel">Steel</option>
+          <option value="blood">Blood</option>
+          <option value="sakura">Sakura</option>
+          <option value="gold">Gold</option>
+          <option value="arctic">Arctic</option>
+          <option value="volcano">Volcano</option>
+          <option value="stars">Stars</option>
+        </select>
       </div>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">Оптимизация</div>
-    <p class="muted" style="margin-bottom:10px">Очистка кэша, пересчёт баланса и подписок, проверка туннеля.</p>
+    <p class="muted" style="margin-bottom:10px">Очистка кэша, пересчёт баланса, проверка туннеля.</p>
     <button class="btn-orange" onclick="openOptimize()">🚀 Оптимизировать</button>
   </div>
 </div>
@@ -297,63 +327,39 @@ body{
     <div id="adminStats" class="muted">Нажми «Обновить»</div>
     <button class="btn-orange" onclick="loadAdminStats()">🔄 Обновить статистику</button>
   </div>
-
   <div class="card">
     <div class="card-title">Поиск пользователя</div>
-    <div class="field">
-      <label>ID или username</label>
-      <input id="searchQuery" type="text" placeholder="7585515837 или @user">
-    </div>
+    <div class="field"><label>ID или username</label><input id="searchQuery" type="text" placeholder="7585515837 или @user"></div>
     <button class="btn-orange" onclick="searchUser()">🔍 Найти</button>
     <div id="searchResults" style="margin-top:12px"></div>
   </div>
-
   <div class="card">
     <div class="card-title">Заявки (активные)</div>
     <button class="btn-orange" onclick="loadRequests()">🔄 Обновить</button>
     <div id="requestsList" style="margin-top:12px"></div>
   </div>
-
   <div class="card">
     <div class="card-title">История заявок</div>
     <button class="btn-orange" onclick="loadHistory()">📜 Показать</button>
     <div id="historyList" style="margin-top:12px"></div>
   </div>
-
   <div class="card">
     <div class="card-title">Управление балансом</div>
-    <div class="field">
-      <label>ID пользователя</label>
-      <input id="adminUserId" type="number" placeholder="7585515837">
-    </div>
-    <div class="field">
-      <label>Сумма</label>
-      <input id="adminAmount" type="number" placeholder="100">
-    </div>
+    <div class="field"><label>ID пользователя</label><input id="adminUserId" type="number" placeholder="7585515837"></div>
+    <div class="field"><label>Сумма</label><input id="adminAmount" type="number" placeholder="100"></div>
     <button class="btn-orange" onclick="adminChangeBalance(1)">Начислить</button>
     <button class="btn-orange" onclick="adminChangeBalance(-1)">Списать</button>
   </div>
-
   <div class="card">
     <div class="card-title">Управление подпиской</div>
-    <div class="field">
-      <label>ID пользователя</label>
-      <input id="subUserId" type="number" placeholder="ID">
-    </div>
-    <div class="field">
-      <label>Дни (0 = навсегда)</label>
-      <input id="subDays" type="number" placeholder="30">
-    </div>
+    <div class="field"><label>ID пользователя</label><input id="subUserId" type="number" placeholder="ID"></div>
+    <div class="field"><label>Дни (0 = навсегда)</label><input id="subDays" type="number" placeholder="30"></div>
     <button class="btn-orange" onclick="adminSub('give')">Выдать</button>
     <button class="btn-orange" onclick="adminSub('take')">Забрать</button>
   </div>
-
   <div class="card">
     <div class="card-title">Рассылка</div>
-    <div class="field">
-      <label>Текст сообщения</label>
-      <input id="broadcastText" type="text" placeholder="Текст для всех пользователей">
-    </div>
+    <div class="field"><label>Текст сообщения</label><input id="broadcastText" type="text" placeholder="Текст для всех пользователей"></div>
     <button class="btn-orange" onclick="sendBroadcast()">📢 Отправить всем</button>
   </div>
 </div>
@@ -373,10 +379,12 @@ body{
 const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
 
-const API_URL ="https://e8a588393f4187.app.lhr.life";
+const API_URL = "https://e8a588393f4187.app.lhr.life";
 const ADMIN_ID = 7585515837;
+window.__hapticEnabled = true;
 
 function haptic(type="light"){
+  if (!window.__hapticEnabled) return;
   try { tg.HapticFeedback.impactOccurred(type); } catch(e){}
 }
 
@@ -391,6 +399,43 @@ function showTab(name, btn){
 function toggleSwitch(el){
   haptic();
   el.classList.toggle("on");
+  const key = el.dataset.key;
+  if (key) localStorage.setItem("setting_" + key, el.classList.contains("on") ? "1" : "0");
+  applySettings();
+}
+
+function applySettings(){
+  const glass = localStorage.getItem("setting_glass") !== "0";
+  const dark = localStorage.getItem("setting_dark") !== "0";
+  const hapticOn = localStorage.getItem("setting_haptic") !== "0";
+  document.body.classList.toggle("no-glass", !glass);
+  document.body.classList.toggle("light", !dark);
+  window.__hapticEnabled = hapticOn;
+}
+
+function initSettings(){
+  document.querySelectorAll(".switch[data-key]").forEach(el => {
+    const val = localStorage.getItem("setting_" + el.dataset.key);
+    if (val === "1") el.classList.add("on");
+    if (val === "0") el.classList.remove("on");
+  });
+  applySettings();
+}
+
+const THEMES = ["default","midnight","ocean","forest","sunset","lavender","crimson","amber","cyber","neon","pink","mint","coffee","steel","blood","sakura","gold","arctic","volcano","stars"];
+
+function applyTheme(name){
+  if (!THEMES.includes(name)) name = "default";
+  THEMES.forEach(t => document.body.classList.remove("theme-" + t));
+  document.body.classList.add("theme-" + name);
+  localStorage.setItem("theme", name);
+  const sel = document.getElementById("themeSelect");
+  if (sel) sel.value = name;
+}
+
+function initTheme(){
+  const saved = localStorage.getItem("theme") || "default";
+  applyTheme(saved);
 }
 
 async function api(path, opts={}){
@@ -403,6 +448,111 @@ async function loadBalance(){
     const data = await api("/api/user/" + tg.initDataUnsafe.user.id + "?initData=" + encodeURIComponent(tg.initData));
     if (data.balance !== undefined) document.getElementById("balance").textContent = data.balance + " ₽";
   }catch(e){}
+}
+
+const GAME_ICONS = {
+  coin:"🪙", roulette:"🎡", slots:"🎰", crash:"📈", dice:"🎲", wheel:"🎯",
+  blackjack:"🃏", poker:"♠️", keno:"🔢", bingo:"🎱", lotto:"🎫",
+  scratch:"🎟️", plinko:"🔻", mines:"💣", limbo:"🚀"
+};
+function gameBase(name){ return name.replace(/[0-9]+$/,""); }
+
+async function loadGames(){
+  const list = await api("/api/game/list?initData=" + encodeURIComponent(tg.initData));
+  const grid = document.getElementById("gamesGrid");
+  grid.innerHTML = "";
+  list.forEach((g, i) => {
+    const base = gameBase(g);
+    const btn = document.createElement("button");
+    btn.className = "game-card";
+    btn.style.animationDelay = (i * 12) + "ms";
+    btn.innerHTML = `<span class="glow"></span><span class="ico">${GAME_ICONS[base] || "🎮"}</span><span class="name">${g}</span>`;
+    btn.onclick = () => playGame2(g, btn);
+    grid.appendChild(btn);
+  });
+}
+
+async function playGame2(game, btn){
+  const bet = parseInt(document.getElementById("gameBet").value);
+  if (!bet || bet <= 0) return alert("Введи ставку");
+  const userId = tg.initDataUnsafe.user.id;
+  const data = await api("/api/game/play2", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({initData:tg.initData, game, bet, user_id:userId})
+  });
+  const box = document.getElementById("gameResult");
+  if (data.ok){
+    const win = data.win > 0;
+    box.className = win ? "win" : "lose";
+    box.innerHTML = `<b>${game}</b> · ${data.result} · ${win ? "✅ +" + data.win : "❌ 0"} ₽`;
+    if (btn){
+      btn.classList.remove("win","lose");
+      void btn.offsetWidth;
+      btn.classList.add(win ? "win" : "lose");
+    }
+    haptic(win ? "medium" : "light");
+    loadBalance();
+  } else {
+    box.className = "lose";
+    box.textContent = "Ошибка: " + data.error;
+  }
+}
+
+async function loadOpponents(){
+  const list = await api("/api/users/list?initData=" + encodeURIComponent(tg.initData));
+  const sel = document.getElementById("pvpOpponent");
+  sel.innerHTML = "";
+  const me = tg.initDataUnsafe.user.id;
+  list.forEach(u => {
+    if (u.chat_id === me) return;
+    const opt = document.createElement("option");
+    opt.value = u.chat_id;
+    opt.textContent = `@${u.username || "—"} (${u.chat_id})`;
+    sel.appendChild(opt);
+  });
+}
+
+async function pvpChallenge(){
+  const toId = parseInt(document.getElementById("pvpOpponent").value);
+  const bet = parseInt(document.getElementById("pvpBet").value);
+  if (!toId || !bet || bet <= 0) return alert("Выбери соперника и ставку");
+  const data = await api("/api/pvp/challenge", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({initData:tg.initData, from_id: tg.initDataUnsafe.user.id, to_id: toId, bet})
+  });
+  if (data.ok){ alert("Вызов отправлен #" + data.id); loadChallenges(); }
+  else alert("Ошибка: " + data.error);
+}
+
+async function loadChallenges(){
+  const userId = tg.initDataUnsafe.user.id;
+  const list = await api("/api/pvp/challenges?initData=" + encodeURIComponent(tg.initData) + "&user_id=" + userId);
+  const box = document.getElementById("challengesList");
+  box.innerHTML = "";
+  if (!list.length) return box.innerHTML = "<div class='muted'>Нет активных вызовов</div>";
+  list.forEach(c => {
+    const div = document.createElement("div");
+    div.className = "request-row";
+    const incoming = c.to_id === userId;
+    div.innerHTML = `<div><b>#${c.id}</b> · ${incoming ? "Входящий" : "Исходящий"} · ставка ${c.bet} ₽<br>
+      <span class="muted">от ${c.from_id} → к ${c.to_id}</span></div>
+      ${incoming ? `<div class="req-actions">
+        <button class="btn-approve" onclick="challengeAction(${c.id},'accept')">✅</button>
+        <button class="btn-reject" onclick="challengeAction(${c.id},'decline')">❌</button>
+      </div>` : ""}`;
+    box.appendChild(div);
+  });
+}
+
+async function challengeAction(cid, action){
+  const data = await api(`/api/pvp/challenge/${cid}/${action}`, {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({initData:tg.initData, user_id: tg.initDataUnsafe.user.id})
+  });
+  if (data.ok){
+    if (action === "accept") alert("Победитель: " + data.winner);
+    loadChallenges(); loadBalance();
+  } else alert("Ошибка: " + data.error);
 }
 
 async function loadRequests(){
@@ -433,11 +583,46 @@ async function adminChangeBalance(sign){
   if (data.ok) alert("Баланс: " + data.balance + " ₽"); else alert("Ошибка: " + data.error);
 }
 
-async function buyPlan(planId){
+async function loadSubStatus(){
   const userId = tg.initDataUnsafe.user.id;
-  const data = await api(`/api/user/${userId}/buy`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, plan:planId}) });
-  if (data.ok){ alert("Подписка куплена! Баланс: " + data.balance + " ₽"); loadBalance(); }
-  else alert("Ошибка: " + (data.error || "недостаточно средств"));
+  try{
+    const data = await api("/api/user/" + userId + "?initData=" + encodeURIComponent(tg.initData));
+    const exp = data.sub_expire || 0;
+    let text;
+    if (exp === 9999999999) text = "Навсегда";
+    else if (exp < Date.now()/1000) text = "Истекла";
+    else {
+      const left = Math.floor(exp - Date.now()/1000);
+      const days = Math.floor(left / 86400);
+      const hours = Math.floor((left % 86400) / 3600);
+      const mins = Math.floor((left % 3600) / 60);
+      text = `${days} дн. ${hours} ч. ${mins} мин.`;
+    }
+    document.getElementById("subStatus").innerHTML = `<b>${text}</b>`;
+  }catch(e){
+    document.getElementById("subStatus").textContent = "Не удалось загрузить";
+  }
+}
+
+async function renewSub(days, price){
+  const userId = tg.initDataUnsafe.user.id;
+  if (days === 0){
+    const data = await api(`/api/user/${userId}/buy`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({initData:tg.initData, plan:"t_0"})
+    });
+    if (data.ok){ alert("Подписка навсегда! Баланс: " + data.balance + " ₽"); loadBalance(); loadSubStatus(); }
+    else alert("Ошибка: " + (data.error || "недостаточно средств"));
+    return;
+  }
+  const data = await api(`/api/user/${userId}/renew`, {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({initData:tg.initData, days, price})
+  });
+  if (data.ok){
+    alert(`Продлено на ${days} дн. Баланс: ${data.balance} ₽`);
+    loadBalance(); loadSubStatus();
+  } else alert("Ошибка: " + (data.error || "недостаточно средств"));
 }
 
 function deposit(){
@@ -524,7 +709,11 @@ async function sendBroadcast(){
   if (data.ok) alert("Рассылка поставлена в очередь"); else alert("Ошибка: " + data.error);
 }
 
-/* === ОПТИМИЗАЦИЯ === */
+function startUpgrade(){
+  tg.sendData(JSON.stringify({action:"upgrade"}));
+  alert("Апгрейдер запущен. Проверь чат с ботом.");
+}
+
 function openOptimize(){
   haptic("medium");
   document.getElementById("optSheet").classList.add("open");
@@ -538,44 +727,43 @@ function closeOptimize(){
 async function runOptimize(){
   const log = document.getElementById("optLog");
   const bar = document.getElementById("optBar");
-  let progress = 0;
-  const steps = [];
-
-  function setStep(text, pct){
-    progress = pct;
-    log.innerHTML = text;
-    bar.style.width = pct + "%";
-  }
-
+  function step(t,p){ log.innerHTML = t; bar.style.width = p + "%"; }
   try {
-    setStep("1/5 · Проверка туннеля...", 10);
-    const tunnel = await fetch(API_URL + "/api/requests?initData=" + encodeURIComponent(tg.initData));
-    if (!tunnel.ok) throw new Error("Туннель недоступен");
-    await new Promise(r => setTimeout(r, 250));
+    step("1/6 · Проверка туннеля...", 15);
+    const r = await fetch(API_URL + "/api/requests?initData=" + encodeURIComponent(tg.initData));
+    if (!r.ok) throw new Error("Туннель недоступен");
 
-    setStep("2/5 · Очистка локального кэша...", 30);
-    try { localStorage.clear(); sessionStorage.clear(); } catch(e){}
-    await new Promise(r => setTimeout(r, 250));
+    step("2/6 · Очистка кэша...", 30);
+    localStorage.clear(); sessionStorage.clear();
 
-    setStep("3/5 · Пересчёт баланса...", 50);
+    step("3/6 · Пересчёт баланса...", 45);
     await loadBalance();
-    await new Promise(r => setTimeout(r, 250));
 
-    setStep("4/5 · Обновление статистики...", 70);
+    step("4/6 · Обновление статистики...", 60);
     await loadAdminStats();
-    await new Promise(r => setTimeout(r, 250));
 
-    setStep("5/5 · Завершение...", 90);
-    await new Promise(r => setTimeout(r, 250));
+    step("5/6 · Проверка подписки...", 75);
+    const userId = tg.initDataUnsafe.user.id;
+    const u = await api("/api/user/" + userId + "?initData=" + encodeURIComponent(tg.initData));
+    if (u.sub_expire && u.sub_expire < Date.now()/1000) console.log("Подписка истекла");
 
-    setStep("✅ Оптимизация завершена", 100);
+    step("6/6 · Завершение...", 90);
+    await new Promise(r => setTimeout(r, 300));
+
+    step("✅ Оптимизация завершена", 100);
     haptic("heavy");
   } catch(e) {
-    setStep("❌ Ошибка: " + e.message, 100);
+    step("❌ Ошибка: " + e.message, 100);
   }
 }
 
+initSettings();
+initTheme();
 loadBalance();
+loadGames();
+loadOpponents();
+loadChallenges();
+loadSubStatus();
 </script>
 </body>
 </html>
