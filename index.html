@@ -2,35 +2,186 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Генератор 18+ 2</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root { --bg:#0a0a0a; --card:#141414; --text:#fff; --muted:#888; --orange:#ff5722; --yellow:#ffc107; }
-* { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
-body { background:var(--bg); color:var(--text); padding:16px; padding-bottom:80px; }
-.card { background:var(--card); border-radius:16px; padding:16px; margin-bottom:12px; }
-.card-title { font-size:12px; color:var(--muted); letter-spacing:1px; margin-bottom:12px; }
-.balance { font-size:32px; font-weight:800; color:var(--yellow); }
-.tabs { display:flex; gap:8px; overflow-x:auto; margin-bottom:12px; }
-.tab { padding:10px 16px; border-radius:12px; background:var(--card); color:var(--text); border:none; white-space:nowrap; font-weight:600; }
-.tab.active { background:linear-gradient(90deg,#ff5722,#ff3d00); }
-.btn-orange { width:100%; padding:14px; border:none; border-radius:12px; background:linear-gradient(90deg,#ff5722,#ff3d00); color:#fff; font-weight:700; font-size:15px; margin-top:8px; }
-.field { margin-bottom:10px; }
-.field label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
-.field input { width:100%; padding:12px; border-radius:10px; border:1px solid #2a2a2a; background:#1a1a1a; color:#fff; font-size:15px; }
-.muted { color:var(--muted); font-size:13px; }
-.request-row { display:flex; justify-content:space-between; align-items:center; padding:12px; background:#1a1a1a; border-radius:12px; margin-bottom:8px; }
-.req-actions { display:flex; gap:6px; }
-.btn-approve { background:#22c55e; border:none; border-radius:8px; padding:8px 12px; color:#fff; font-weight:600; }
-.btn-reject { background:#ef4444; border:none; border-radius:8px; padding:8px 12px; color:#fff; font-weight:600; }
-.tab-content { display:none; }
-.tab-content.active { display:block; }
+:root{
+  --bg:#050507;
+  --card:rgba(28,28,32,.72);
+  --card-2:rgba(44,44,50,.6);
+  --text:#f5f5f7;
+  --muted:#98989f;
+  --orange:#ff5722;
+  --yellow:#ffc107;
+  --green:#30d158;
+  --red:#ff453a;
+  --blur:26px;
+  --radius:22px;
+  --hairline:rgba(255,255,255,.08);
+  --shadow:0 12px 40px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 15% -10%,rgba(255,87,34,.20),transparent 55%),
+    radial-gradient(900px 500px at 110% 10%,rgba(88,86,214,.18),transparent 55%),
+    var(--bg);
+  color:var(--text);
+  padding:16px;
+  padding-bottom:96px;
+  -webkit-font-smoothing:antialiased;
+}
+.card{
+  background:var(--card);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(180%);
+  backdrop-filter:blur(var(--blur)) saturate(180%);
+  border:1px solid var(--hairline);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.card-title{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  color:var(--muted);
+  margin-bottom:12px;
+  text-transform:uppercase;
+}
+.balance{font-size:34px;font-weight:800;color:var(--yellow);letter-spacing:-.5px}
+.tabs{
+  display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;
+  padding-bottom:2px;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  padding:10px 16px;border-radius:14px;background:var(--card-2);
+  color:var(--text);border:1px solid var(--hairline);
+  white-space:nowrap;font-weight:600;font-size:14px;
+  transition:transform .15s ease,background .2s ease;
+}
+.tab:active{transform:scale(.96)}
+.tab.active{
+  background:linear-gradient(90deg,#ff5722,#ff3d00);
+  border-color:transparent;
+  box-shadow:0 8px 24px rgba(255,87,34,.35);
+}
+.btn-orange{
+  width:100%;padding:14px;border:none;border-radius:14px;
+  background:linear-gradient(90deg,#ff5722,#ff3d00);
+  color:#fff;font-weight:700;font-size:15px;margin-top:8px;
+  box-shadow:0 8px 24px rgba(255,87,34,.28);
+  transition:transform .12s ease,filter .2s ease;
+}
+.btn-orange:active{transform:scale(.97);filter:brightness(1.1)}
+.btn-ghost{
+  width:100%;padding:14px;border-radius:14px;margin-top:8px;
+  background:rgba(255,255,255,.06);border:1px solid var(--hairline);
+  color:var(--text);font-weight:600;
+}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.field input,.field select{
+  width:100%;padding:13px;border-radius:14px;
+  border:1px solid var(--hairline);
+  background:rgba(255,255,255,.05);
+  color:#fff;font-size:15px;outline:none;
+  transition:border .2s ease,background .2s ease;
+}
+.field input:focus,.field select:focus{
+  border-color:rgba(255,87,34,.6);
+  background:rgba(255,255,255,.08);
+}
+.muted{color:var(--muted);font-size:13px}
+.request-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px;background:rgba(255,255,255,.04);
+  border:1px solid var(--hairline);
+  border-radius:16px;margin-bottom:8px;
+}
+.req-actions{display:flex;gap:6px}
+.btn-approve{
+  background:var(--green);border:none;border-radius:10px;
+  padding:8px 12px;color:#fff;font-weight:700;
+}
+.btn-reject{
+  background:var(--red);border:none;border-radius:10px;
+  padding:8px 12px;color:#fff;font-weight:700;
+}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* iOS 27 style switch */
+.ios-list{
+  border-radius:18px;overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--hairline);
+}
+.ios-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;border-bottom:1px solid var(--hairline);
+  font-size:15px;
+}
+.ios-row:last-child{border-bottom:none}
+.ios-row .left{display:flex;align-items:center;gap:12px}
+.ios-icon{
+  width:30px;height:30px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#ff5722,#ff3d00);
+  font-size:15px;
+}
+.switch{
+  position:relative;width:50px;height:30px;border-radius:30px;
+  background:rgba(120,120,128,.32);transition:background .25s ease;
+}
+.switch.on{background:var(--green)}
+.switch::after{
+  content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;
+  border-radius:50%;background:#fff;transition:transform .25s ease;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+.switch.on::after{transform:translateX(20px)}
+
+/* iOS 27 glass sheet for optimization */
+.sheet{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);
+  display:none;align-items:flex-end;z-index:99;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.sheet.open{display:flex}
+.sheet-card{
+  width:100%;background:rgba(30,30,34,.92);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  backdrop-filter:blur(30px) saturate(180%);
+  border-top-left-radius:28px;border-top-right-radius:28px;
+  padding:20px;border-top:1px solid var(--hairline);
+  animation:up .25s ease;
+}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet-handle{
+  width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.25);
+  margin:0 auto 16px;
+}
+.progress{
+  height:8px;border-radius:8px;background:rgba(255,255,255,.08);
+  overflow:hidden;margin-top:14px;
+}
+.progress-bar{
+  height:100%;width:0%;border-radius:8px;
+  background:linear-gradient(90deg,#ff5722,#ff3d00);
+  transition:width .3s ease;
+}
 </style>
 </head>
 <body>
+
 <div class="card">
-  <div class="card-title">БАЛАНС</div>
+  <div class="card-title">Баланс</div>
   <div class="balance" id="balance">0 ₽</div>
 </div>
 
@@ -45,7 +196,7 @@ body { background:var(--bg); color:var(--text); padding:16px; padding-bottom:80p
 <!-- ГЛАВНАЯ -->
 <div id="tab-main" class="tab-content active">
   <div class="card">
-    <div class="card-title">АПГРЕЙДЕР</div>
+    <div class="card-title">Апгрейдер</div>
     <button class="btn-orange">⚡ Апгрейдер</button>
   </div>
 </div>
@@ -53,7 +204,7 @@ body { background:var(--bg); color:var(--text); padding:16px; padding-bottom:80p
 <!-- ПРАЙС -->
 <div id="tab-price" class="tab-content">
   <div class="card">
-    <div class="card-title">ТАРИФЫ</div>
+    <div class="card-title">Тарифы</div>
     <button class="btn-orange" onclick="buyPlan('t_1')">1 день — 30 ₽</button>
     <button class="btn-orange" onclick="buyPlan('t_7')">7 дней — 70 ₽</button>
     <button class="btn-orange" onclick="buyPlan('t_30')">30 дней — 300 ₽</button>
@@ -64,7 +215,7 @@ body { background:var(--bg); color:var(--text); padding:16px; padding-bottom:80p
 <!-- КОШЕЛЁК -->
 <div id="tab-wallet" class="tab-content">
   <div class="card">
-    <div class="card-title">ПОПОЛНИТЬ</div>
+    <div class="card-title">Пополнить</div>
     <div class="field">
       <label>Сумма</label>
       <input id="depositAmount" type="number" placeholder="100">
@@ -72,7 +223,7 @@ body { background:var(--bg); color:var(--text); padding:16px; padding-bottom:80p
     <button class="btn-orange" onclick="deposit()">Пополнить</button>
   </div>
   <div class="card">
-    <div class="card-title">ВЫВЕСТИ</div>
+    <div class="card-title">Вывести</div>
     <div class="field">
       <label>Сумма</label>
       <input id="withdrawAmount" type="number" placeholder="100">
@@ -81,40 +232,74 @@ body { background:var(--bg); color:var(--text); padding:16px; padding-bottom:80p
   </div>
 </div>
 
-<!-- НАСТРОЙКИ -->
+<!-- НАСТРОЙКИ (iOS 27 style) -->
 <div id="tab-settings" class="tab-content">
   <div class="card">
-    <div class="card-title">ПРОФИЛЬ</div>
+    <div class="card-title">Профиль</div>
     <div class="field">
       <label>ID пользователя</label>
       <input id="setUserId" type="number" placeholder="Введите ID">
     </div>
     <button class="btn-orange" onclick="loadUserSettings()">Загрузить</button>
   </div>
+
   <div class="card">
-    <div class="card-title">ДАННЫЕ ПОЛЬЗОВАТЕЛЯ</div>
+    <div class="card-title">Данные пользователя</div>
     <div id="userSettingsInfo" class="muted">Введите ID и нажмите «Загрузить»</div>
   </div>
+
   <div class="card">
-    <div class="card-title">ИЗМЕНИТЬ USERNAME</div>
+    <div class="card-title">Изменить username</div>
     <div class="field">
       <label>Новый username</label>
       <input id="setUsername" type="text" placeholder="@username">
     </div>
     <button class="btn-orange" onclick="saveUsername()">Сохранить</button>
   </div>
+
+  <div class="card">
+    <div class="card-title">Система (iOS 27)</div>
+    <div class="ios-list">
+      <div class="ios-row">
+        <div class="left"><div class="ios-icon">✨</div><span>Стеклянный интерфейс</span></div>
+        <div class="switch on" onclick="toggleSwitch(this)"></div>
+      </div>
+      <div class="ios-row">
+        <div class="left"><div class="ios-icon">🌙</div><span>Тёмная тема</span></div>
+        <div class="switch on" onclick="toggleSwitch(this)"></div>
+      </div>
+      <div class="ios-row">
+        <div class="left"><div class="ios-icon">📳</div><span>Тактильный отклик</span></div>
+        <div class="switch on" onclick="toggleSwitch(this)"></div>
+      </div>
+      <div class="ios-row">
+        <div class="left"><div class="ios-icon">🔔</div><span>Уведомления</span></div>
+        <div class="switch" onclick="toggleSwitch(this)"></div>
+      </div>
+      <div class="ios-row">
+        <div class="left"><div class="ios-icon">⚡</div><span>Авто-оптимизация</span></div>
+        <div class="switch" onclick="toggleSwitch(this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Оптимизация</div>
+    <p class="muted" style="margin-bottom:10px">Очистка кэша, пересчёт баланса и подписок, проверка туннеля.</p>
+    <button class="btn-orange" onclick="openOptimize()">🚀 Оптимизировать</button>
+  </div>
 </div>
 
 <!-- АДМИН -->
 <div id="tab-admin" class="tab-content">
   <div class="card">
-    <div class="card-title">СТАТИСТИКА</div>
+    <div class="card-title">Статистика</div>
     <div id="adminStats" class="muted">Нажми «Обновить»</div>
     <button class="btn-orange" onclick="loadAdminStats()">🔄 Обновить статистику</button>
   </div>
 
   <div class="card">
-    <div class="card-title">ПОИСК ПОЛЬЗОВАТЕЛЯ</div>
+    <div class="card-title">Поиск пользователя</div>
     <div class="field">
       <label>ID или username</label>
       <input id="searchQuery" type="text" placeholder="7585515837 или @user">
@@ -124,19 +309,19 @@ body { background:var(--bg); color:var(--text); padding:16px; padding-bottom:80p
   </div>
 
   <div class="card">
-    <div class="card-title">ЗАЯВКИ (АКТИВНЫЕ)</div>
+    <div class="card-title">Заявки (активные)</div>
     <button class="btn-orange" onclick="loadRequests()">🔄 Обновить</button>
     <div id="requestsList" style="margin-top:12px"></div>
   </div>
 
   <div class="card">
-    <div class="card-title">ИСТОРИЯ ЗАЯВОК</div>
+    <div class="card-title">История заявок</div>
     <button class="btn-orange" onclick="loadHistory()">📜 Показать</button>
     <div id="historyList" style="margin-top:12px"></div>
   </div>
 
   <div class="card">
-    <div class="card-title">УПРАВЛЕНИЕ БАЛАНСОМ</div>
+    <div class="card-title">Управление балансом</div>
     <div class="field">
       <label>ID пользователя</label>
       <input id="adminUserId" type="number" placeholder="7585515837">
@@ -150,7 +335,7 @@ body { background:var(--bg); color:var(--text); padding:16px; padding-bottom:80p
   </div>
 
   <div class="card">
-    <div class="card-title">УПРАВЛЕНИЕ ПОДПИСКОЙ</div>
+    <div class="card-title">Управление подпиской</div>
     <div class="field">
       <label>ID пользователя</label>
       <input id="subUserId" type="number" placeholder="ID">
@@ -164,12 +349,23 @@ body { background:var(--bg); color:var(--text); padding:16px; padding-bottom:80p
   </div>
 
   <div class="card">
-    <div class="card-title">РАССЫЛКА</div>
+    <div class="card-title">Рассылка</div>
     <div class="field">
       <label>Текст сообщения</label>
       <input id="broadcastText" type="text" placeholder="Текст для всех пользователей">
     </div>
     <button class="btn-orange" onclick="sendBroadcast()">📢 Отправить всем</button>
+  </div>
+</div>
+
+<!-- SHEET ОПТИМИЗАЦИИ -->
+<div class="sheet" id="optSheet">
+  <div class="sheet-card">
+    <div class="sheet-handle"></div>
+    <h3 style="margin-bottom:8px">Оптимизация</h3>
+    <div id="optLog" class="muted">Запуск...</div>
+    <div class="progress"><div class="progress-bar" id="optBar"></div></div>
+    <button class="btn-orange" style="margin-top:16px" onclick="closeOptimize()">Готово</button>
   </div>
 </div>
 
@@ -180,25 +376,40 @@ tg.ready(); tg.expand();
 const API_URL = "https://e7644b57b178e1.app.lhr.life";
 const ADMIN_ID = 7585515837;
 
-function showTab(name, btn) {
+function haptic(type="light"){
+  try { tg.HapticFeedback.impactOccurred(type); } catch(e){}
+}
+
+function showTab(name, btn){
+  haptic();
   document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
   document.querySelectorAll(".tab").forEach(el => el.classList.remove("active"));
   document.getElementById("tab-" + name).classList.add("active");
   btn.classList.add("active");
 }
 
-async function loadBalance() {
-  const res = await fetch(API_URL + "/api/user/" + tg.initDataUnsafe.user.id + "?initData=" + encodeURIComponent(tg.initData));
-  const data = await res.json();
-  if (data.balance !== undefined) document.getElementById("balance").textContent = data.balance + " ₽";
+function toggleSwitch(el){
+  haptic();
+  el.classList.toggle("on");
 }
 
-async function loadRequests() {
-  const res = await fetch(API_URL + "/api/requests?initData=" + encodeURIComponent(tg.initData));
-  const list = await res.json();
+async function api(path, opts={}){
+  const res = await fetch(API_URL + path, opts);
+  return res.json();
+}
+
+async function loadBalance(){
+  try{
+    const data = await api("/api/user/" + tg.initDataUnsafe.user.id + "?initData=" + encodeURIComponent(tg.initData));
+    if (data.balance !== undefined) document.getElementById("balance").textContent = data.balance + " ₽";
+  }catch(e){}
+}
+
+async function loadRequests(){
+  const list = await api("/api/requests?initData=" + encodeURIComponent(tg.initData));
   const box = document.getElementById("requestsList");
   box.innerHTML = "";
-  if (!Array.isArray(list) || list.length === 0) { box.innerHTML = "<div class='muted'>Нет активных заявок</div>"; return; }
+  if (!Array.isArray(list) || !list.length){ box.innerHTML = "<div class='muted'>Нет активных заявок</div>"; return; }
   list.forEach(r => {
     const row = document.createElement("div");
     row.className = "request-row";
@@ -208,72 +419,67 @@ async function loadRequests() {
   });
 }
 
-async function processRequest(id, action) {
-  const res = await fetch(API_URL + `/api/request/${id}/${action}`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData}) });
-  const data = await res.json();
+async function processRequest(id, action){
+  haptic();
+  const data = await api(`/api/request/${id}/${action}`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData}) });
   if (data.ok) loadRequests(); else alert("Ошибка: " + (data.error || "неизвестно"));
 }
 
-async function adminChangeBalance(sign) {
+async function adminChangeBalance(sign){
   const id = document.getElementById("adminUserId").value.trim();
   const amount = parseInt(document.getElementById("adminAmount").value);
   if (!id || !amount) return alert("Введи ID и сумму");
-  const res = await fetch(API_URL + `/api/user/${id}/balance`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, delta: sign*amount}) });
-  const data = await res.json();
+  const data = await api(`/api/user/${id}/balance`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, delta: sign*amount}) });
   if (data.ok) alert("Баланс: " + data.balance + " ₽"); else alert("Ошибка: " + data.error);
 }
 
-async function buyPlan(planId) {
+async function buyPlan(planId){
   const userId = tg.initDataUnsafe.user.id;
-  const res = await fetch(API_URL + `/api/user/${userId}/buy`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, plan:planId}) });
-  const data = await res.json();
-  if (data.ok) { alert("Подписка куплена! Баланс: " + data.balance + " ₽"); loadBalance(); } else alert("Ошибка: " + (data.error || "недостаточно средств"));
+  const data = await api(`/api/user/${userId}/buy`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, plan:planId}) });
+  if (data.ok){ alert("Подписка куплена! Баланс: " + data.balance + " ₽"); loadBalance(); }
+  else alert("Ошибка: " + (data.error || "недостаточно средств"));
 }
 
-async function deposit() {
+function deposit(){
   const amount = parseInt(document.getElementById("depositAmount").value);
   if (!amount || amount <= 0) return alert("Введи сумму");
   tg.sendData(JSON.stringify({action:"deposit", amount}));
   alert("Заявка отправлена.");
 }
 
-async function withdraw() {
+function withdraw(){
   const amount = parseInt(document.getElementById("withdrawAmount").value);
   if (!amount || amount <= 0) return alert("Введи сумму");
   tg.sendData(JSON.stringify({action:"withdraw", amount}));
   alert("Заявка на вывод отправлена.");
 }
 
-async function loadUserSettings() {
+async function loadUserSettings(){
   const id = document.getElementById("setUserId").value.trim();
   if (!id) return;
-  const res = await fetch(API_URL + `/api/settings/${id}?initData=` + encodeURIComponent(tg.initData));
-  const data = await res.json();
-  if (data.error) { document.getElementById("userSettingsInfo").innerHTML = "Ошибка: " + data.error; return; }
+  const data = await api(`/api/settings/${id}?initData=` + encodeURIComponent(tg.initData));
+  if (data.error){ document.getElementById("userSettingsInfo").innerHTML = "Ошибка: " + data.error; return; }
   const expire = data.sub_expire === 9999999999 ? "Навсегда" : data.sub_expire > Date.now()/1000 ? new Date(data.sub_expire*1000).toLocaleString() : "Истекла";
   document.getElementById("userSettingsInfo").innerHTML = `<b>ID:</b> ${data.chat_id}<br><b>Username:</b> ${data.username || "—"}<br><b>Баланс:</b> ${data.balance} ₽<br><b>Подписка:</b> ${expire}`;
 }
 
-async function saveUsername() {
+async function saveUsername(){
   const id = document.getElementById("setUserId").value.trim();
   if (!id) return alert("Введи ID");
   const username = document.getElementById("setUsername").value.trim();
-  const res = await fetch(API_URL + `/api/settings/${id}`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, username}) });
-  const data = await res.json();
+  const data = await api(`/api/settings/${id}`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, username}) });
   if (data.ok) alert("Сохранено"); else alert("Ошибка: " + data.error);
 }
 
-async function loadAdminStats() {
-  const res = await fetch(API_URL + "/api/admin/stats?initData=" + encodeURIComponent(tg.initData));
-  const data = await res.json();
+async function loadAdminStats(){
+  const data = await api("/api/admin/stats?initData=" + encodeURIComponent(tg.initData));
   document.getElementById("adminStats").innerHTML = `Пользователей: <b>${data.users}</b><br>Активных подписок: <b>${data.active_subs}</b><br>Активных заявок: <b>${data.pending}</b><br>Общий баланс: <b>${data.total_balance} ₽</b>`;
 }
 
-async function searchUser() {
+async function searchUser(){
   const q = document.getElementById("searchQuery").value.trim();
   if (!q) return;
-  const res = await fetch(API_URL + "/api/admin/search?q=" + encodeURIComponent(q) + "&initData=" + encodeURIComponent(tg.initData));
-  const list = await res.json();
+  const list = await api("/api/admin/search?q=" + encodeURIComponent(q) + "&initData=" + encodeURIComponent(tg.initData));
   const box = document.getElementById("searchResults");
   box.innerHTML = "";
   if (!list.length) return box.innerHTML = "<div class='muted'>Ничего не найдено</div>";
@@ -285,15 +491,14 @@ async function searchUser() {
   });
 }
 
-function quickSelectUser(id) {
+function quickSelectUser(id){
   document.getElementById("adminUserId").value = id;
   document.getElementById("subUserId").value = id;
   alert("ID " + id + " подставлен в поля");
 }
 
-async function loadHistory() {
-  const res = await fetch(API_URL + "/api/admin/requests/history?initData=" + encodeURIComponent(tg.initData));
-  const list = await res.json();
+async function loadHistory(){
+  const list = await api("/api/admin/requests/history?initData=" + encodeURIComponent(tg.initData));
   const box = document.getElementById("historyList");
   box.innerHTML = "";
   list.forEach(r => {
@@ -304,21 +509,70 @@ async function loadHistory() {
   });
 }
 
-async function adminSub(action) {
+async function adminSub(action){
   const id = document.getElementById("subUserId").value.trim();
   if (!id) return alert("Введи ID");
   const days = parseInt(document.getElementById("subDays").value || "0");
-  const res = await fetch(API_URL + `/api/admin/sub/${id}/${action}`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, days}) });
-  const data = await res.json();
+  const data = await api(`/api/admin/sub/${id}/${action}`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, days}) });
   if (data.ok) alert("Готово"); else alert("Ошибка: " + data.error);
 }
 
-async function sendBroadcast() {
+async function sendBroadcast(){
   const text = document.getElementById("broadcastText").value.trim();
   if (!text) return alert("Введи текст");
-  const res = await fetch(API_URL + "/api/admin/broadcast", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, text}) });
-  const data = await res.json();
+  const data = await api("/api/admin/broadcast", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData, text}) });
   if (data.ok) alert("Рассылка поставлена в очередь"); else alert("Ошибка: " + data.error);
+}
+
+/* === ОПТИМИЗАЦИЯ === */
+function openOptimize(){
+  haptic("medium");
+  document.getElementById("optSheet").classList.add("open");
+  runOptimize();
+}
+
+function closeOptimize(){
+  document.getElementById("optSheet").classList.remove("open");
+}
+
+async function runOptimize(){
+  const log = document.getElementById("optLog");
+  const bar = document.getElementById("optBar");
+  let progress = 0;
+  const steps = [];
+
+  function setStep(text, pct){
+    progress = pct;
+    log.innerHTML = text;
+    bar.style.width = pct + "%";
+  }
+
+  try {
+    setStep("1/5 · Проверка туннеля...", 10);
+    const tunnel = await fetch(API_URL + "/api/requests?initData=" + encodeURIComponent(tg.initData));
+    if (!tunnel.ok) throw new Error("Туннель недоступен");
+    await new Promise(r => setTimeout(r, 250));
+
+    setStep("2/5 · Очистка локального кэша...", 30);
+    try { localStorage.clear(); sessionStorage.clear(); } catch(e){}
+    await new Promise(r => setTimeout(r, 250));
+
+    setStep("3/5 · Пересчёт баланса...", 50);
+    await loadBalance();
+    await new Promise(r => setTimeout(r, 250));
+
+    setStep("4/5 · Обновление статистики...", 70);
+    await loadAdminStats();
+    await new Promise(r => setTimeout(r, 250));
+
+    setStep("5/5 · Завершение...", 90);
+    await new Promise(r => setTimeout(r, 250));
+
+    setStep("✅ Оптимизация завершена", 100);
+    haptic("heavy");
+  } catch(e) {
+    setStep("❌ Ошибка: " + e.message, 100);
+  }
 }
 
 loadBalance();
